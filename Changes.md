@@ -12,18 +12,21 @@ those rather than adding a second copy of them.
 
 ## Adding one
 
-GitHub wikis are flat — a file committed at `Foo/Bar.md` is served at
+Whether a change earns a record is decided by
+[AGENTS.md](https://github.com/neurostuff/ns-pond-ingestion-workflow/blob/main/AGENTS.md)
+— roughly, architecture and measurements earn one; bug fixes and new flags do
+not. This page covers the layout.
+
+GitHub wikis are flat: a file committed at `Foo/Bar.md` is served at
 `/wiki/Bar`, so directories buy nothing and page names are a single global
-namespace. That is why these carry a `PR-<n>-` prefix: without it the second
-change to want a "Benchmarks" page would have nowhere to put it.
+namespace. Hence the `PR-<n>-` prefix — without it, the second change wanting
+a "Benchmarks" page would have nowhere to put it.
 
-For a change worth recording:
+For a change that earns a record:
 
-1. Add `PR-<n>-<Short-Name>.md` as its record, plus any `PR-<n>-<Topic>.md`
-   pages it needs.
-2. Add a row above.
+1. Add `PR-<n>-<Short-Name>.md` as the record, plus any `PR-<n>-<Topic>.md`
+   pages it needs. Open each child with a breadcrumb back to the record.
+2. Add a row to the table above.
 3. Edit the living pages so they describe the system *after* the change.
-4. Add the group to [`_Sidebar.md`](https://github.com/neurostuff/ns-pond-ingestion-workflow/wiki/_Sidebar/_edit).
-
-A change that only alters current behaviour needs no record — just edit the
-living pages.
+   Records are frozen once merged; living pages are not.
+4. Add the group to `_Sidebar.md`, which renders on every page.
