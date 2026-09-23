@@ -173,6 +173,22 @@ which articles are not fresh, batching them, calling `execute`, recording
 outcomes and attempts. Stages never touch the catalog directly, so there is
 exactly one place where "is this cached?" is decided.
 
+### One unit of work per article
+
+`download` tries sources in the configured `download_sources` order until one
+succeeds, so an article can end up with several successful downloads — 39,533
+of 612,685 carry two, and 15 carry three.
+
+`extract` does **not** fan out over them. The analyses stage consumes a single
+extraction, so extracting the others produces results nothing reads. It queues
+at most one unit of work per article, picking the highest-priority source that
+has not been ruled out, and only moves down the list when a source has failed
+and run out of retries. A success from any source makes the article fresh.
+
+A source that has since been dropped from `download_sources` — a legacy
+migration can record one — sorts after the configured ones rather than
+becoming unreachable.
+
 The six stages keep their current responsibilities and their current
 implementations. `download` and `extract` remain thin adapters over the four
 existing extractors, which are unchanged — the heterogeneity of pubget /
