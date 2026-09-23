@@ -36,12 +36,19 @@ an artifact is reused while its **fingerprint** matches.
 
 ## The pages
 
+Frozen with this change:
+
 | page | what it answers |
 |---|---|
-| [What the pipeline did before](Current-Behavior) | seven findings against the live corpus, each measured |
+| [What it replaced](PR-11-Before) | seven findings against the live corpus, each measured |
+| [Benchmarks](PR-11-Benchmarks) | before/after numbers for the refactor |
+| [Profiling](PR-11-Profiling) | growth curves, where the time actually goes, and what did not work |
+
+Living pages this change rewrote:
+
+| page | |
+|---|---|
 | [Design](Design) | identity, fingerprints, stages, the command line, choosing a deployment |
-| [Benchmarks](Benchmarks) | before/after numbers for the refactor |
-| [Profiling](Profiling) | growth curves, where the time actually goes, and what did not work |
 | [Data safety](Data-Safety) | how migration avoids losing the corpus |
 | [Migration](Migration) | command-by-command upgrade guide |
 

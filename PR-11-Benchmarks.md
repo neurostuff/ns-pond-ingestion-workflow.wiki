@@ -1,4 +1,4 @@
-_[Replacing the stage caches with one article catalog](Catalog-Refactor) → **Before and after, measured**_
+_[Replacing the stage caches with one article catalog](PR-11-Catalog-Refactor) → **Before and after, measured**_
 
 # Measurements
 
@@ -133,7 +133,7 @@ would have dropped from 14,293 articles to 4,872 — and on a rerun, to zero.
 
 ## What to optimise next
 
-Superseded by [profiling.md](Profiling), which measured it. The short
+Superseded by [profiling.md](PR-11-Profiling), which measured it. The short
 version of what that pass found, against the guesses made here:
 
 - The dominant cost is **work that fails and repeats** — 1.5 h in one log

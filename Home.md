@@ -4,17 +4,25 @@ Finds neuroimaging papers, downloads them from whichever source will serve
 them, pulls the coordinate tables out, turns those into analyses, and writes
 the result to Neurostore and to `ns-pond`.
 
-## Architecture
+## The system as it stands
 
-**[Replacing the stage caches with one article catalog](Catalog-Refactor)** —
-the current design, how it was measured, and the reasoning behind it.
+| | |
+|---|---|
+| [Design](Design) | identity, fingerprints, stages, the command line, choosing a deployment |
+| [Data safety](Data-Safety) | how migration avoids losing the corpus |
+| [Migration](Migration) | command-by-command upgrade guide |
 
-- [What the pipeline did before](Current-Behavior)
-- [Design](Design)
-- [Benchmarks](Benchmarks)
-- [Profiling](Profiling)
-- [Data safety](Data-Safety)
-- [Migration](Migration)
+These describe the pipeline as it is now. Each change edits them.
+
+## [Changes](Changes)
+
+Records of changes worth explaining — what they replaced, what they measured,
+and the reasoning. Frozen once merged.
+
+- [#11 Catalog refactor](PR-11-Catalog-Refactor) — replaced the six stage
+  caches with one article catalog
+  ([before](PR-11-Before) · [benchmarks](PR-11-Benchmarks) ·
+  [profiling](PR-11-Profiling))
 
 ## Running it
 

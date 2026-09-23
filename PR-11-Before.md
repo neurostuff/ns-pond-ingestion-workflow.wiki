@@ -1,10 +1,10 @@
-_[Replacing the stage caches with one article catalog](Catalog-Refactor) → **What the pipeline did before**_
+_[Replacing the stage caches with one article catalog](PR-11-Catalog-Refactor) → **What the pipeline did before**_
 
 # What the pipeline does today
 
 A review of `ingestion_workflow` as of `3e3a457`, against the live corpus on
 beast (`/data/alejandro/projects/ns-pond`). Every number here was measured, not
-estimated; the commands are in [benchmarks.md](Benchmarks).
+estimated; the commands are in [benchmarks.md](PR-11-Benchmarks).
 
 ## The shape of it
 

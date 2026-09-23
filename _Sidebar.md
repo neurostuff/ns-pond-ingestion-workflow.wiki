@@ -1,13 +1,16 @@
-### [Catalog refactor](Catalog-Refactor)
+### The system now
 
-- [Current behavior](Current-Behavior)
 - [Design](Design)
-- [Benchmarks](Benchmarks)
-- [Profiling](Profiling)
 - [Data safety](Data-Safety)
 - [Migration](Migration)
 
+### [Changes](Changes)
+
+**[#11 Catalog refactor](PR-11-Catalog-Refactor)**
+- [Before](PR-11-Before)
+- [Benchmarks](PR-11-Benchmarks)
+- [Profiling](PR-11-Profiling)
+
 ---
 
-[PR #11](https://github.com/neurostuff/ns-pond-ingestion-workflow/pull/11) ·
 [Repo](https://github.com/neurostuff/ns-pond-ingestion-workflow)

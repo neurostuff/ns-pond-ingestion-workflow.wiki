@@ -1,5 +1,3 @@
-_[Replacing the stage caches with one article catalog](Catalog-Refactor) → **The catalog, fingerprints and stages**_
-
 # Design
 
 ## One sentence
@@ -79,7 +77,7 @@ cross-catalog agreement (`test_a_random_id_would_also_be_correct`).
 When a merge does happen, the **older** article keeps its id, since it has had
 longer to accumulate artifacts and is therefore the smaller rewrite.
 
-This is the fix for [finding 1](Current-Behavior). Resolution is a single
+This is the fix for [finding 1](PR-11-Before). Resolution is a single
 indexed lookup on `aliases`, so `identifier_aliases`, `expand_target_aliases`
 and the four `_hydrate_*_from_cache` copies all disappear.
 
@@ -104,7 +102,7 @@ Nothing on disk is ever unlinked by a merge — see
 | `skipped` | source cannot handle this id | no |
 
 Recording `failed` and `permanent` is the fix for
-[finding 7](Current-Behavior): a paywalled article stops being retried on
+[finding 7](PR-11-Before): a paywalled article stops being retried on
 every run, and `tmp/failed_pubget_downloads.txt` stops being necessary.
 
 ### Fingerprints replace five flags
@@ -140,7 +138,7 @@ a content-addressed store and referenced by hash:
 ```
 
 Identical payloads deduplicate for free. For metadata this is the fix for
-[finding 4](Current-Behavior): `raw_metadata` goes to a blob, the row
+[finding 4](PR-11-Before): `raw_metadata` goes to a blob, the row
 keeps title/authors/abstract/journal/year/license/oa, and the 5.2 GB index
 becomes a ~600 MB one.
 
@@ -148,7 +146,7 @@ becomes a ~600 MB one.
 
 `Catalog` is a context manager holding a single WAL connection with the schema
 created once at open. `load_index()`-per-lookup, and the file descriptor it
-leaked each time, are gone ([finding 5](Current-Behavior)).
+leaked each time, are gone ([finding 5](PR-11-Before)).
 
 ## Stages
 
@@ -179,7 +177,7 @@ normalised away.
 
 `plan` yields batches. `execute` consumes a batch. Results are recorded per
 batch. A run over a fifty-article manifest touches fifty articles' worth of
-memory, which is the fix for [finding 6](Current-Behavior).
+memory, which is the fix for [finding 6](PR-11-Before).
 
 ## The command line
 

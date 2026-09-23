@@ -1,5 +1,3 @@
-_[Replacing the stage caches with one article catalog](Catalog-Refactor) → **Command-by-command upgrade guide**_
-
 # Migrating from the pre-catalog pipeline
 
 ## What changed for you

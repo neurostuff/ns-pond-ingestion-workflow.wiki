@@ -1,5 +1,3 @@
-_[Replacing the stage caches with one article catalog](Catalog-Refactor) → **How migration avoids losing the corpus**_
-
 # Not losing the corpus
 
 The downloads on beast represent months of scraping under API rate limits and

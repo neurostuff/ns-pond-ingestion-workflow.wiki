@@ -1,4 +1,4 @@
-_[Replacing the stage caches with one article catalog](Catalog-Refactor) → **Growth curves and where the time goes**_
+_[Replacing the stage caches with one article catalog](PR-11-Catalog-Refactor) → **Growth curves and where the time goes**_
 
 # Profiling pass
 
