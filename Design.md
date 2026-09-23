@@ -83,8 +83,14 @@ and the four `_hydrate_*_from_cache` copies all disappear.
 
 When two ids that were thought distinct turn out to name one article, the
 catalog records a **merge** (`articles.merged_into`) rather than deleting a row.
-Nothing on disk is ever unlinked by a merge — see
-[data-safety.md](Data-Safety).
+The older article keeps its id, since it has had longer to accumulate artifacts,
+and the other's artifacts are handed over to it. Where both sides hold the same
+`(stage, source)`, the better of the two is kept — a success over a failure,
+then the more recent. Nothing on disk is ever unlinked by a merge — see
+[Data safety](Data-Safety).
+
+`ingest status` reports any artifact left attached to a retired article, and
+`ingest repair` hands them over.
 
 ### An artifact is what a stage produced for one article
 
@@ -292,10 +298,21 @@ selection: 4,812 articles from vbm-1995.jsonl
 $ ingest status
 catalog: 463,584 articles
 
-stage             ok      failed   permanent   pending
-download     463,584       2,110      18,442         0
-extract      226,523       1,004       5,118   231,053
+stage                 ok      failed   permanent     skipped       ready
+download         463,584       2,110      18,442           0           0
+extract          226,523       1,004       5,118           0     231,053
 …
+
+ready = the upstream stage succeeded and this stage has no entry yet.
+```
+
+Columns count **articles**, not artifacts, so they stay comparable with the
+catalog total; a stage that runs per source takes the best state any of its
+sources reached. `ready` answers "how much work is queued at this stage right
+now", which a run's plan does not — a plan cascades, so a downstream stage
+reports `blocked` because its upstream has not run *in that pass*.
+
+```
 
 $ ingest show PMC10634720          # or 5Qk2mNpXyJKH, once uploaded
 article lsfb2vznhrfz
