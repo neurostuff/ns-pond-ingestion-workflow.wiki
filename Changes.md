@@ -9,6 +9,7 @@ those rather than adding a second copy of them.
 | change | what it did | pages |
 |---|---|---|
 | [#11 Catalog refactor](PR-11-Catalog-Refactor) | replaced the six stage caches with one article catalog keyed on stable identity | [before](PR-11-Before) · [benchmarks](PR-11-Benchmarks) · [profiling](PR-11-Profiling) |
+| [#29 Keep every table](PR-29-Keep-Every-Table) | stopped the extract stage filtering, and kept the caption and footnote with every table | — |
 
 ## Adding one
 
