@@ -189,11 +189,23 @@ A source that has since been dropped from `download_sources` — a legacy
 migration can record one — sorts after the configured ones rather than
 becoming unreachable.
 
-The six stages keep their current responsibilities and their current
-implementations. `download` and `extract` remain thin adapters over the four
-existing extractors, which are unchanged — the heterogeneity of pubget /
-elsevier / ace / pdf is the reason the system exists, not an accident to be
-normalised away.
+### The stages, in order
+
+```
+download → extract → metadata → triage → analyses → space → upload → sync
+```
+
+Each stage requires the one before it, except that `triage` needs both the
+tables `extract` keeps and the abstract `metadata` fetched. `triage` decides
+which tables earn a model call, and `analyses` makes the call. `space` fills
+in the coordinate space for the tables `analyses` left `OTHER`, reading it from
+the table's caption and the article's Methods and Results
+([#51](PR-51-Coordinate-Space)). Its payload has the same shape as `analyses`,
+so `upload` and `sync` read `space` and never `analyses` directly.
+
+`download` and `extract` remain thin adapters over the four existing
+extractors — the heterogeneity of pubget / elsevier / ace / pdf is the reason
+the system exists, not an accident to be normalised away.
 
 ### Nothing loads the whole corpus
 

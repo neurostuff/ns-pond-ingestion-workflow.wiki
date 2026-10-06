@@ -10,6 +10,7 @@ those rather than adding a second copy of them.
 |---|---|---|
 | [#11 Catalog refactor](PR-11-Catalog-Refactor) | replaced the six stage caches with one article catalog keyed on stable identity | [before](PR-11-Before) · [benchmarks](PR-11-Benchmarks) · [profiling](PR-11-Profiling) |
 | [#29 Keep every table](PR-29-Keep-Every-Table) | stopped the extract stage filtering, and kept the caption and footnote with every table | — |
+| [#51 Coordinate space from the text](PR-51-Coordinate-Space) | added a `space` stage that reads an unknown table's space from its caption, Methods and Results | — |
 
 ## Adding one
 
