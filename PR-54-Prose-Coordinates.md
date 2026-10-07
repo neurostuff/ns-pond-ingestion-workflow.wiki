@@ -269,6 +269,26 @@ under any version, so the run needed `--refresh upload`; and the API serves a
 cached study for a while after an update, so read-back needs a cache-busting
 query.
 
+## Meta-analyses stored as meta
+
+A meta-analysis reports peaks pooled from other papers; counted beside group
+studies, it counts them twice. Neurostore's `level` says which an article is
+(`group` or `meta`), but upload set every article to `group`, and reset an
+existing base study to it. Upload now reads the title
+(`services/study_level.py`): a meta-analysis, systematic or umbrella review,
+meta-regression, or an ALE or SDM analysis is `meta`; a primary study that
+took its regions from one ("meta-analytically defined", "brain regions based
+on a meta-analysis in patients with T2DM: a resting-state fMRI study") is
+not; anything else keeps the level it has.
+
+The same rule was applied to Neurostore on 2026-10-07: of 65,220 base
+studies, 1,890 are titled as meta-analyses, 83 of them already `meta`; 1,807
+base studies and 3,898 study versions (every source: 1,351 nuextract-v21,
+1,173 llm, 299 neurosynth, 227 neuroquery, …) were set to `meta`, the old
+levels saved beside the run. A version counted only when its title is its
+base study's with more after it; 14 versions titled as another paper's
+meta-analysis were left, as versions linked to the wrong base study.
+
 ## Found, not fixed
 
 **Twenty-four points per analysis is a cap the model hits.** The schema caps
