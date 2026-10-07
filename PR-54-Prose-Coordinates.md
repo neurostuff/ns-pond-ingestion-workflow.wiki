@@ -158,9 +158,10 @@ locations and other studies' peaks are counted in the summary and dropped.
 counted 19 of them; the role cannot tell them from an a-priori ROI quoted
 from another study, which must not be uploaded.
 
-**The resolve rule is a heuristic.** 79% agreement with a judge. A model call
-reading the table analyses beside the passage would decide better, at the
-cost of a call per overlap.
+**The resolve rule is a heuristic**, at 79% agreement with a judge. A model
+call does not beat it: given the passage, the prose analysis and the table
+analyses at the peak, base NuExtract3 agrees 71% (it keeps nearly every
+overlap) and the fine-tune 75%.
 
 **The fine-tuned weights are on beast only**
 (`/data/alejandro/jk-prose-coords/ft/merged-n5-final`), not published.
