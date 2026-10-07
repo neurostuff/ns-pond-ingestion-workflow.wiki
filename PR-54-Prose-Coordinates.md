@@ -269,6 +269,20 @@ under any version, so the run needed `--refresh upload`; and the API serves a
 cached study for a while after an update, so read-back needs a cache-busting
 query.
 
+**Synced** to the ns-pond tree the same day: 22,152 articles; `pmids.tsv`
+went from 39,249 to 51,415 rows with none lost (19 changed their source
+column to the PDF extraction triage now judges). 130 articles failed the
+first pass, having no extraction — 124 publisher pages ACE could not
+identify, which the generic reader behind `passages` had read — so
+`passages` now keeps the text it read, as extract does, and sync writes such
+an article from it: its download, its text, no tables. In `stage1`, which
+pondie reads, a prose analysis now carries `source: prose` and its role. 150
+sampled articles match the catalog by content.
+
+Reading extract's text instead of the download was measured and rejected:
+75.5% of the gold prose peaks against 92.2%, mostly because extract writes
+each table into the text as flattened rows of numbers.
+
 ## Meta-analyses stored as meta
 
 A meta-analysis reports peaks pooled from other papers; counted beside group
