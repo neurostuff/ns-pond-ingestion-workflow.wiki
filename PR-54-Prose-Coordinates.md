@@ -6,55 +6,91 @@
 Some papers report their peaks only in the text — "greater activation in the
 left amygdala (x = −22, y = −4, z = −18; t = 4.1)" — and many report a few
 there besides their tables: a correlation computed at a peak, a seed, an ROI
-follow-up. The pipeline read tables only. This change adds two stages,
-`prose` and `resolve`, behind `prose_enabled`.
+follow-up. The pipeline read tables only. This change gives prose the same
+two steps tables have, an extraction and a model call, in three stages that
+run when `prose_model` is set.
 
 ```
-… → triage → analyses → prose → resolve → space → upload → sync
+download → extract → passages → metadata → triage → analyses → prose → resolve → space → upload → sync
+           (tables)  (prose)               (tables)            (prose)
 ```
 
-## Why two stages, and where
+## The stages, and why there
 
-`prose` is a model call per passage; `resolve` is a merge that costs nothing.
-Kept apart, the merge rule can be revised and re-run without one call.
+`passages` is prose's extraction, as `extract` is the tables': no model.
+It requires `download`, nothing later. A paper reporting its peaks only in
+its text often has no table that parsed, or none at all, so neither a
+successful extraction nor table triage is asked for. It reads the article's
+own download — best first, pubget's JATS, Elsevier's XML, ACE's HTML, a PDF's
+text layer — keeps the Methods and Results with every figure legend (the
+whole text when no section is recognised), leaves table markup out (the
+tables are the table path's), and keeps the passages the detector finds.
 
-`prose` requires `triage` without its flag. Triage names the extraction it
-judged, which is the text read here, but `analyses` only reaches articles
-triage passed a table for — and an article with no table worth reading is
-exactly the one whose coordinates are in its prose.
+A cheap test on the raw file runs before anything is parsed. Tables and tags
+are stripped by regex and the detector is put to the text around every match
+of its patterns; a no is final. PDFs skip it, since their bytes are not text.
 
-`resolve` reads `prose` and, beside it, `analyses`, because `requires` names
-one parent. It writes the analyses payload plus one more collection, `prose`,
-so `space` reads it unchanged and fills the space of prose analyses that
-never named one from the article's Methods and Results.
+`metadata` runs after both extractions and before both models. It also
+takes an article with no extraction whose passages hold a coordinate — the
+providers are asked by identifier alone — and the prose model reads each
+passage with the article's title and abstract: the fine-tune was trained
+with them on every passage.
+
+`prose` is the model call, one per passage. Its fingerprint includes the
+metadata it read with, so an article read before its metadata arrived is
+read again once it does. An article with no passage gets an empty result
+without a call, so `resolve` can pass its tables through.
+
+`resolve` is a merge that costs nothing; kept apart from the model, its rule
+can be revised and re-run without a call. It reads `prose` and, beside it,
+`analyses` when the article has one, because `requires` names one parent.
+It writes the analyses payload plus one more collection, `prose`, so `space`
+reads it unchanged. An article with no extraction takes its space from the
+same Methods and Results.
 
 **Switching it on does not re-upload the corpus.** Where the prose adds
 nothing, `resolve` records the analyses fingerprint it passed through and
 `space` keys its own on that, so `space` and `upload` stay fresh for every
 article already processed from its tables.
 
+The only settings are `prose_model` and, when it has its own server,
+`prose_api_base`. The context the model reads, the passage cap and the
+sections kept were settled by the experiments below.
+
+A file the detector cannot finish in a minute fails its article rather than
+holding its batch: one Elsevier file whose stripped tags left 500 spaces after
+a bare "x" held an overlapping-quantifier pattern for minutes before that was
+fixed.
+
 ## Finding the passages
 
-The detector began as the 2026-10-02 experiment's. On the stage's real
-input — the text of the extraction triage chose — it found only **44.5%** of
-the 575 NeuroMetaBench gold peaks written in prose: it required a bracket to
-close straight after z, so "(−8, −96, 2, Z = 9.15)" and "(Left: −30, 22, −8,
-max z: 3.11 …)" were lost. A loose triplet pattern, kept only beside a
-coordinate cue (a statistic, "peak", a Brodmann area, an ROI), brings it to
-**72.9%**. Every remaining miss is a table that Elsevier's text flattens into
-a paragraph, which the table path already reads.
+The detector began as the 2026-10-02 experiment's, and was measured on the
+575 NeuroMetaBench gold peaks written in prose, in the text the stage reads.
 
-| | recall of prose gold | passages per article | articles with one |
-|---|---|---|---|
-| experiment detector | 44.5% | 0.09 | 3.7% |
-| this detector | 72.9% | 0.15 | 8.3% |
+| | recall of prose gold |
+|---|---|
+| experiment detector, extraction text | 44.5% |
+| loose triplets beside a cue, extraction text | 72.9% |
+| the same, download's Methods and Results | 83.5% |
+| lists in one bracket, abbreviated regions, "n.s." | 92.2% |
 
-Measured over 5,000 triaged articles. Precision is left to the model: of 30
-sampled passages from articles with no table analyses, about half were
-citation lists, equations or acquisition parameters. The detector refuses
-the shapes that recur — consecutive numbers, citation-shaped brackets,
-thousands separators — and the model is told to ignore what is not a
-coordinate.
+The loose pattern takes a triplet with no closing bracket after z —
+"(−8, −96, 2, Z = 9.15)", "(Left: −30, 22, −8, max z: 3.11 …)" — beside a
+coordinate cue: a statistic, "peak", a Brodmann area, an ROI. Reading the
+download rather than the extraction's text gained the peaks in figure legends
+and in Elsevier tables the text had flattened into paragraphs. The last row
+reads every item of a list in one bracket ("[−24, −96, 9; 42, −81, −6]",
+"(−30, −81, 30 and 36, −75, 33)"), stops "n.s." ending a sentence, counts
+MPFC or STS as anatomy, and keeps an uncued triplet in a sentence that
+reports others.
+
+Of the 45 peaks still missed, 23 are in the download only inside a table, 11
+outside the Methods and Results, and the rest are one-offs: "(2, y = 37,
+z = −8)", "(ROI-5, 63, −9, −6; …)", positive triplets with no coordinate word.
+
+The detector refuses the shapes that recur and are not coordinates —
+consecutive numbers, citation-shaped brackets, thousands separators — and
+leaves the rest to the model.
 
 ## Reading them
 
@@ -111,6 +147,16 @@ input:
 Recall is 96–98% for both. The prompt's lower precision is repeats: counted
 once per coordinate it is 96–98%. Role is where neither improves.
 
+**Passages without coordinates.** 336 of the fine-tune's training passages
+(5.7%) have an empty answer. On 869 corpus passages luna found no coordinate
+in — the second round's training data, unseen by the first — the fine-tune
+answers nothing for 863 and gives a result point for 4: eight points, each
+made from numbers that are not a coordinate, "(BA 9, 47)" as (47, 47, 47),
+"t(14) = 2.96" as (2.96, 2.96, 2.96). A point must now be written in the
+passage as x, y and z in that order, at most two numbers apart, which drops
+seven of the eight and 3 of 14,265 labelled points — a PDF's "227" for −27,
+and two silver labels not in their passage.
+
 ## End to end
 
 The whole path — detector, model, `resolve` against the paper's own table
@@ -122,6 +168,7 @@ test split (the fine-tune trained on the other papers' passages):
 | tables alone | 675 of 1,380 (48.9%) | |
 | tables and prose, base | 794 (57.5%) | 81.9% / 86.2% |
 | tables and prose, fine-tune | 796 (57.7%) | 94.4% / 89.9% |
+| the same, read from the download | 797 (57.8%) | 95.7% / 94.7% |
 
 Over all 154 papers, 222 of the 266 prose gold peaks no table holds are
 added; 25 are missed by the detector and 19 are read under a non-result role
@@ -165,14 +212,85 @@ names an analysis computed at a peak, and no table analysis there does, keeps
 46 of those 85 and re-keeps 20 of the 192 restatements — 79% agreement. A
 coordinate the prose reports under two contrasts stays under both.
 
-Only results are uploaded. Seeds, ROI centres, stimulation targets, display
-locations and other studies' peaks are counted in the summary and dropped.
+Results, ROIs, seeds and stimulation targets are uploaded; other studies'
+peaks, display locations and anything else are counted in the summary and
+dropped. Each prose analysis holds one role, recorded in its metadata — which
+upload sends with the analysis, since a Neurostore point has no field for it —
+and seed points are flagged `is_seed`. An ROI or seed at one of the article's
+own table peaks is that result reused, already uploaded from the table, and is
+not uploaded again.
+
+## The corpus, and the upload
+
+Run on 2026-10-07 over every downloaded article, with the round-one
+fine-tune.
+
+| | articles |
+|---|---|
+| downloaded | 631,451 |
+| ruled out by the raw filter, before parsing | 543,610 (86%) |
+| with a passage | 37,674 (78,691 passages) |
+| gaining prose points after resolve | 22,153 |
+| of those, never uploaded before | 11,810 (69,610 points) |
+| of those, already uploaded | 10,343 (47,222 points) |
+
+Of 3,000 articles the filter ruled out, read anyway, five produced a passage
+and none of those was a coordinate (a voxel size, scan parameters, bacterial
+counts); it ruled out none of the 575 NeuroMetaBench gold prose peaks.
+
+A new article gains a median of 4 coordinates (mean 5.9; 90% gain 13 or
+fewer) in a median of 2 analyses; an uploaded one 3 (mean 4.6). Of what
+resolve keeps, 86,677 points are results, 21,591 ROIs, 7,576 seeds and 1,029
+targets; 26,310 more were restatements of a table peak and 7,005 other
+studies' peaks or display locations.
+
+Luna judged every point resolve would upload from 150 new and 150 uploaded
+articles, none in any training set: 97.1% and 96.5% are real coordinates,
+names right for 90% and 89% (6–7% more partly); 149 and 148 of the articles
+hold at least one real point. Weakest: seeds in articles with no table, the
+role right for 72%.
+
+The model read took four hours on four 8 GB cards. When the stages were
+split, `passages` was run over the corpus in the catalog (an hour; identical
+output) and the read migrated in as `prose` artifacts wherever the stage
+would have read the same thing — the same passages, and the metadata the
+model saw unchanged since — 35,948 articles. The 1,726 that had gained
+metadata since, or had a failed passage, were read again.
+
+**Uploaded** to Neurostore the same day, as the `nuextract-v21` version:
+11,809 new articles and 10,343 existing ones gaining prose analyses — 115,570
+analyses in all, tables included. One failed: a new base study whose author
+list is longer than Neurostore's `authors` index allows. Ten canary articles,
+then forty more at random, read back from the API match the catalog's
+analyses and points exactly; prose analyses carry `source: prose` and their
+role in their metadata. Two traps on the way: 314 of the existing articles
+had upload rows migrated with an empty fingerprint, which reads as fresh
+under any version, so the run needed `--refresh upload`; and the API serves a
+cached study for a while after an update, so read-back needs a cache-busting
+query.
 
 ## Found, not fixed
 
-**ROIs and crosshairs at the paper's own peaks are dropped.** The meta-analyses
-counted 19 of them; the role cannot tell them from an a-priori ROI quoted
-from another study, which must not be uploaded.
+**Twenty-four points per analysis is a cap the model hits.** The schema caps
+an analysis at 24 points, just above the largest label. 19 of 88,957
+analyses, in 14 articles, end at exactly 24 — one passage of a twin study
+lists 71 triplets — so their remaining points and their own contrasts are
+lost. Splitting long passages before the model would fix it.
+
+**An author list too long for Neurostore's index fails the upload** of a new
+base study (`ix_base_studies_authors`, 2,704 bytes); upload should truncate
+it.
+
+**"From a prior study" is a role, and should be a flag** beside it: a paper
+can quote another study's result, or take another study's peak as its own
+ROI or seed. 12% of ROI and 7% of seed points come from other papers and are
+uploaded as this study's. Issue
+[#55](https://github.com/neurostuff/ns-pond-ingestion-workflow/issues/55).
+
+
+**A seed or ROI is uploaded as an analysis like any other.** Its role is in
+the analysis metadata only; a reader that ignores the metadata takes a seed
+for a peak.
 
 **The resolve rule is a heuristic**, at 79% agreement with a judge. A model
 call does not beat it: given the passage, the prose analysis and the table

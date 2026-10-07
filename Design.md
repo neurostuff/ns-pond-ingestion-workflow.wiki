@@ -192,7 +192,7 @@ becoming unreachable.
 ### The stages, in order
 
 ```
-download → extract → metadata → triage → analyses → [prose → resolve] → space → upload → sync
+download → extract → [passages] → metadata → triage → analyses → [prose] → [resolve] → space → upload → sync
 ```
 
 Each stage requires the one before it, except that `triage` needs both the
@@ -203,12 +203,19 @@ the table's caption and the article's Methods and Results
 ([#51](PR-51-Coordinate-Space)). Its payload has the same shape as `analyses`,
 so `upload` and `sync` read `space` and never `analyses` directly.
 
-With `prose_enabled`, `prose` reads the coordinates written in the triaged
-extraction's text and `resolve` merges them with the tables' analyses into the
-same payload plus a `prose` collection; `space` then reads `resolve` instead of
-`analyses` ([#54](PR-54-Prose-Coordinates)). Where the prose adds nothing,
-`resolve` names the analyses artifact it passed through and `space` keys its
-fingerprint on that, so switching prose on leaves processed articles fresh.
+With `prose_model` set, prose has the same two steps as tables
+([#54](PR-54-Prose-Coordinates)). `passages`, its extraction, reads the
+article's own download — its Methods and Results and figure legends, the whole
+text when no section is recognised — whether or not an extraction succeeded,
+and keeps the passages holding coordinates. `metadata` runs after both
+extractions and before both models, and also reaches an article whose only
+coordinates are in its passages. `prose`, the model call, reads each passage
+with the article's title and abstract, and reads again when the metadata
+changes. `resolve` merges its results with the tables' analyses, when there
+are any, into the same payload plus a `prose` collection; `space` then reads
+`resolve` instead of `analyses`. Where the prose adds nothing, `resolve` names
+the analyses artifact it passed through and `space` keys its fingerprint on
+that, so switching prose on leaves processed articles fresh.
 
 `download` and `extract` remain thin adapters over the four existing
 extractors — the heterogeneity of pubget / elsevier / ace / pdf is the reason
