@@ -147,8 +147,13 @@ failures — "lower in A than B" read as A > B, a null reverse contrast taken
 as the name, "-6–8 22" — fixed those failures on their synthetic test and
 raised the statistic accuracy (98.8% / 97.5% end to end), but merged
 covariate-adjusted repeats into one analysis (gold grouping precision 81% →
-68%) and slipped in the wild (95% real, 92–94% names). The first round's
-model stays the recommendation.
+68%) and slipped in the wild (95% real, 92–94% names). A third round with the
+synthetic passages but none of the corpus ones fixed the same failures and
+kept the statistics (97.7% / 96.6%), but lost grouping precision as well
+(gold 74%, NMB 91%) and was a little behind in the wild (96–99% real, 91–95%
+names) — so it is the synthetic set, most likely the passages teaching "one
+analysis, though shown separately per condition", that teaches the model to
+merge. The first round's model stays the recommendation.
 
 ## Resolving against the tables
 
