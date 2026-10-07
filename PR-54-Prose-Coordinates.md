@@ -114,30 +114,41 @@ once per coordinate it is 96–98%. Role is where neither improves.
 ## End to end
 
 The whole path — detector, model, `resolve` against the paper's own table
-analyses — over the 154 NeuroMetaBench papers with gold peaks in their prose:
+analyses — over the 67 NeuroMetaBench papers whose prose passages are in the
+test split (the fine-tune trained on the other papers' passages):
 
-| | gold peaks held |
-|---|---|
-| tables alone | 2,141 of 3,348 (63.9%) |
-| tables and prose | 2,369 (70.8%) |
+| | gold peaks held | statistic type / value on added points |
+|---|---|---|
+| tables alone | 675 of 1,380 (48.9%) | |
+| tables and prose, base | 794 (57.5%) | 81.9% / 86.2% |
+| tables and prose, fine-tune | 796 (57.7%) | 94.4% / 89.9% |
 
-Of the 266 prose gold peaks no table holds, 222 are added; 25 are missed by
-the detector and 19 are read under a non-result role (an ROI or crosshair the
-paper defined from its own result) and so dropped. On added points matching
-a hand label, the fine-tune has the statistic type right 94.9% of the time
-(base 85.7%) and the value 88.8% (83.5%).
+Over all 154 papers, 222 of the 266 prose gold peaks no table holds are
+added; 25 are missed by the detector and 19 are read under a non-result role
+(an ROI or crosshair the paper defined from its own result) and so dropped.
+The models recover the same gold; they differ in what else they upload.
 
-**In the wild**, on 150 random corpus articles holding a passage, every point
-`resolve` would upload, judged with its passage:
+**In the wild**, on 150 random corpus articles holding a passage — none of
+them in any training set — every point `resolve` would upload, judged with
+its passage:
 
 | | real results | name right |
 |---|---|---|
-| base, articles with table analyses | 82% | 77% |
-| base, articles without | 93% | 76% |
-| fine-tune, with | 94% | 95% |
-| fine-tune, without | 100% | 98% |
+| base, articles with table analyses | 76% | 72% |
+| base, articles without | 93% | 73% |
+| fine-tune, with | 98% | 100% |
+| fine-tune, without | 99% | 96% |
 
-28 of the 86 articles without any table analysis gain results.
+28 of the 87 articles without any table analysis gain results.
+
+**A second round did not help.** Adding 2,400 corpus passages labelled by luna
+(names unreviewed) and 1,500 synthetic passages for the first round's
+failures — "lower in A than B" read as A > B, a null reverse contrast taken
+as the name, "-6–8 22" — fixed those failures on their synthetic test and
+raised the statistic accuracy (98.8% / 97.5% end to end), but merged
+covariate-adjusted repeats into one analysis (gold grouping precision 81% →
+68%) and slipped in the wild (95% real, 92–94% names). The first round's
+model stays the recommendation.
 
 ## Resolving against the tables
 
