@@ -15,6 +15,8 @@
 
 **[#51 Coordinate space from the text](PR-51-Coordinate-Space)**
 
+**[#54 Coordinates in prose](PR-54-Prose-Coordinates)**
+
 ---
 
 [Repo](https://github.com/neurostuff/ns-pond-ingestion-workflow)

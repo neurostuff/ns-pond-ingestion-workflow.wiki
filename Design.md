@@ -192,7 +192,7 @@ becoming unreachable.
 ### The stages, in order
 
 ```
-download → extract → metadata → triage → analyses → space → upload → sync
+download → extract → metadata → triage → analyses → [prose → resolve] → space → upload → sync
 ```
 
 Each stage requires the one before it, except that `triage` needs both the
@@ -202,6 +202,13 @@ in the coordinate space for the tables `analyses` left `OTHER`, reading it from
 the table's caption and the article's Methods and Results
 ([#51](PR-51-Coordinate-Space)). Its payload has the same shape as `analyses`,
 so `upload` and `sync` read `space` and never `analyses` directly.
+
+With `prose_enabled`, `prose` reads the coordinates written in the triaged
+extraction's text and `resolve` merges them with the tables' analyses into the
+same payload plus a `prose` collection; `space` then reads `resolve` instead of
+`analyses` ([#54](PR-54-Prose-Coordinates)). Where the prose adds nothing,
+`resolve` names the analyses artifact it passed through and `space` keys its
+fingerprint on that, so switching prose on leaves processed articles fresh.
 
 `download` and `extract` remain thin adapters over the four existing
 extractors — the heterogeneity of pubget / elsevier / ace / pdf is the reason
