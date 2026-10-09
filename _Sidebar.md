@@ -17,6 +17,13 @@
 
 **[#54 Coordinates in prose](PR-54-Prose-Coordinates)**
 
+**[#58 References and citations](PR-58-References-And-Citations)**
+- [Measurements](PR-58-Measurements)
+
+**[#59 Text refresh](PR-59-Text-Refresh)**
+
+**[#60 Crossref reference lists](PR-60-Crossref-Reference-Lists)**
+
 ---
 
 [Repo](https://github.com/neurostuff/ns-pond-ingestion-workflow)

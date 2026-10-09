@@ -103,3 +103,12 @@ it with `--manifest` or `--limit`, and check with `--dry-run` first:
 ```bash
 ingest run --stage download --refresh download --manifest small.jsonl --dry-run
 ```
+
+## Rewriting text in the corpus
+
+`ingest refresh-text` writes into the corpus, but only to
+`processed/<source>/text.txt`, and only where the file's bytes equal an extraction
+text it rewrote. Any other file is left exactly as it is. Run `--dry-run` first,
+and back up the files it would replace: the 2026-10-09 run kept them in
+`staging/text-refresh-20261009/corpus-texts-before-refresh.tar.zst`
+([#59](PR-59-Text-Refresh)).

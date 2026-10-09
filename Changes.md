@@ -12,6 +12,9 @@ those rather than adding a second copy of them.
 | [#29 Keep every table](PR-29-Keep-Every-Table) | stopped the extract stage filtering, and kept the caption and footnote with every table | — |
 | [#51 Coordinate space from the text](PR-51-Coordinate-Space) | added a `space` stage that reads an unknown table's space from its caption, Methods and Results | — |
 | [#54 Coordinates in prose](PR-54-Prose-Coordinates) | added `prose` and `resolve` stages that read coordinates written in the text and merge them with the tables' | — |
+| [#58 References and citations](PR-58-References-And-Citations) | added a `references` stage: each extraction's reference list and in-text citations, placed in its text; pubget keeps superscripts | [measurements](PR-58-Measurements) |
+| [#59 Text refresh](PR-59-Text-Refresh) | added `ingest refresh-text`, and rebuilt 381,005 JATS texts with their superscripts without re-running a stage | — |
+| [#60 Crossref reference lists](PR-60-Crossref-Reference-Lists) | added a `reflist` stage: Crossref's list, named by OpenAlex, for sources that mark nothing and entries without DOIs | — |
 
 ## Adding one
 

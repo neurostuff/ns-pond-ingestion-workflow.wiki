@@ -192,7 +192,7 @@ becoming unreachable.
 ### The stages, in order
 
 ```
-download → extract → [passages] → metadata → triage → analyses → [prose] → [resolve] → space → upload → sync
+download → extract → [reflist] → [references] → [passages] → metadata → triage → analyses → [prose] → [resolve] → space → upload → sync
 ```
 
 Each stage requires the one before it, except that `triage` needs both the
@@ -216,6 +216,18 @@ are any, into the same payload plus a `prose` collection; `space` then reads
 `resolve` instead of `analyses`. Where the prose adds nothing, `resolve` names
 the analyses artifact it passed through and `space` keys its fingerprint on
 that, so switching prose on leaves processed articles fresh.
+
+`reflist` and `references` run only when named (`--stage`), since nothing
+downstream reads them yet ([#58](PR-58-References-And-Citations),
+[#60](PR-60-Crossref-Reference-Lists)). `references` keeps, for each extraction, the
+reference list and every in-text citation with offsets for the marker and its
+sentence in that extraction's text:
+- XML links are exact (`xref`, `ce:cross-ref`);
+- publisher HTML links are placed by their context;
+- where the download marks nothing, the text is matched against `reflist`'s Crossref
+  list.
+
+`reflist` fetches that list by DOI, and OpenAlex names its bare-DOI entries.
 
 `download` and `extract` remain thin adapters over the four existing
 extractors — the heterogeneity of pubget / elsevier / ace / pdf is the reason
@@ -242,7 +254,14 @@ ingest run      [--stage …] [--select …]   advance them
 ingest status   [--stage …]                what state is everything in
 ingest show     <id>                       everything known about one article
 ingest migrate  <old-cache-root>           import pre-refactor caches
+ingest refresh-text [--dry-run]            rebuild extraction text in place
 ```
+
+`refresh-text` is for a change that touches only the text, such as pubget keeping
+superscripts. It rebuilds each JATS extraction's text from its download and keeps
+the extraction's fingerprint, so no stage re-runs. It replaces the corpus copy of a
+text only where that copy is byte-identical to the old text
+([#59](PR-59-Text-Refresh)).
 
 ### `add` — the interface for new studies
 
