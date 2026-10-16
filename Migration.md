@@ -58,6 +58,13 @@ ingest run --dry-run -c my_config.yaml      # should be nearly all "fresh"
   second, per-provider metadata cache alongside the sqlite one. The sqlite index
   is migrated; these files are left in place and simply stop being read.
 
+## Search tables need no migration
+
+`searches` and `search_hits` are created, empty, the first time a catalog is opened
+by code that has them. The schema version does not change, so no backup copy is
+taken and earlier code still opens the catalog and ignores them. Searches run
+before they existed were not kept ([#119](PR-119-Search-Provenance)).
+
 ## Rolling back
 
 Delete the catalog directory. It holds no unique data — every artifact points at

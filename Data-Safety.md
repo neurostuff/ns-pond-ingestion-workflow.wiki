@@ -66,6 +66,11 @@ When two ids turn out to name one article, `Catalog._merge` sets
 `articles.merged_into` and repoints aliases. The superseded row stays. Nothing
 on disk is unlinked.
 
+Search runs (`searches`, `search_hits`) are not rewritten by a merge: a hit keeps
+the id it was recorded with, and reads follow `merged_into`. A process that does
+not know those tables can therefore merge without stranding a hit
+([#119](PR-119-Search-Provenance)).
+
 ## Recommended sequence on beast
 
 ```bash

@@ -111,6 +111,16 @@ Recording `failed` and `permanent` is the fix for
 [finding 7](PR-11-Before): a paywalled article stops being retried on
 every run, and `tmp/failed_pubget_downloads.txt` stops being necessary.
 
+### A search run is kept
+
+`ingest add --search` records each run in two tables beside the aliases:
+`searches` (the query as given, the years, the time, and per provider the query it
+was sent and its record, article and no-ID counts) and `search_hits` (provider and
+the article a hit resolved to, after registration and enrichment). Hits are read
+through `articles.merged_into`, so a merge needs no rewrite and any process may
+merge. `ingest searches manifest` selects a run's articles by provider; see
+[#119](PR-119-Search-Provenance).
+
 ### Fingerprints replace five flags
 
 Today: `force_redownload`, `force_reextract`, `ignore_cache_stages`,
@@ -273,7 +283,9 @@ ingest add --query '(fmri OR PET) AND ...' --start-year 2010     # PubMed search
 ```
 
 `add` resolves and registers; it downloads nothing. It prints what was new and
-what was already known, so adding a manifest twice is visibly a no-op.
+what was already known, so adding a manifest twice is visibly a no-op. A
+`--search` run is kept and given an id; `ingest searches list` and
+`ingest searches manifest <id> --found-by/--only-found-by <provider>` read it back.
 
 #### Discovering work from Neurostore
 
