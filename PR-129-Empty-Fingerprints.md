@@ -35,15 +35,47 @@ Pass 1 has to use the old rule. An extraction set aside as unusable lets the nex
 source's stand in only while it counts as fresh, and the stand-in is carried only if the
 first pass saw it.
 
+Prose records, in each passage's inputs, the fingerprint of the metadata it was read
+with, and takes an earlier answer only while that is still the metadata's. Prose read
+while the metadata had no fingerprint recorded "", so filling the metadata alone would
+send every such passage back to the model on the next prose run. The repair relabels
+the recorded input in each prose payload of an article whose metadata it fills. That
+writes a new blob: 2,973 prose payloads on production.
+
 An artifact no plan asks about cannot be carried. A plan blocks when the model it needs
-is not served (roles), or when it is missing an input (passages without a text hash).
-The dry run counts these as `not asked, stale`.
+is not served (roles, whose fingerprint hashes the served checkpoint), or when it is
+missing an input (passages without a text hash). The dry run counts these as
+`not asked, stale`, and `--apply` refuses while that count, `empty, runs again` or
+`fresh, runs again` is above zero, naming what the plans blocked on.
+
+## What stays empty
+
+- **54,644 downloads** are second sources. The download plan stops at the first fresh
+  source, so they are never asked about. Nothing re-runs for them while the first
+  source stays fresh. Once it goes stale (a version bump or `--refresh download`), the
+  plan falls through, and with no fingerprint the second source is not reused: up to
+  54,644 downloads again, ACE ones over the network, where the old rule would have kept
+  the stand-in.
+- **914 uploads** are legacy rows the ingester never sent. Upload re-sends them on main
+  as well, so nothing changes for them.
 
 ## Measured
 
 On a 3,111-article sample copied from production, the `ingest run --dry-run` plan after
 `repair --apply` is identical, line for line, to the plan under the old rule. On
-production (read-only snapshot, 29 min, 5.4 GB): 595,210 downloads, 202,562 metadata, 925
-analyses and 6 extractions are filled, and 1.13 million artifacts carried. 54,644 downloads
-and 914 uploads stay empty because no plan reaches them. 573,563 passages cannot be asked
-about because 602,001 extractions record no text hash.
+production (read-only snapshot, 20 to 29 min, 5.4 GB): 595,210 downloads, 202,562
+metadata, 925 analyses and 6 extractions are filled, about 1.13 million artifacts are
+carried, and 2,973 prose payloads are relabelled. 573,563 passages cannot be asked about
+because 602,001 extractions record no text hash. Roles' 3,861 are asked about only
+while the role models are served. The write is one transaction: 2.2 million rows took
+7.5 s under the write lock on a copy of production, below the 30 s busy timeout of a
+concurrent run. Blobs are written before the lock is taken.
+
+## Operator order
+
+1. Wait for the running chain to finish.
+2. Record text hashes with `ingest refresh-text`.
+3. Serve the role models, and use the config the runs use.
+4. Run `ingest repair -c <config>`. `not asked, stale` should be about 0, and `--apply`
+   refuses otherwise.
+5. Run `ingest repair --apply --backup <new path> -c <config>`.
