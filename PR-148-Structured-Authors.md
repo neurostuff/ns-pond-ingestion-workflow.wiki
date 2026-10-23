@@ -30,6 +30,37 @@ OpenAlex id; an author with neither is a person of one paper, since names alone 
 different people. The OpenAlex id is the weaker id: its disambiguation can join two people
 or split one.
 
+## OpenAlex's names and ids
+
+On 340 held copies (pubget 80, PMC 40, Elsevier 80, ACE 80, PDF 60), OpenAlex's display
+name differed from the printed one for 14.5% of authors: mostly glyphs (U+2010 hyphens),
+initials and name order, rarely another person (8UBr7kBm55rk prints "Nan Lang" and
+OpenAlex names that slot Ning Zhang, an author listed later). So:
+
+- an author's name is the one the paper printed (`raw_author_name`);
+- an OpenAlex id and ORCID iD are kept only when OpenAlex's name for the person shares the
+  printed surname: 4 of 2,343 ids dropped, each a misattribution or a changed surname;
+- an authorship OpenAlex repeats (same printed name and id, or straight after with an id
+  missing) is merged into the first.
+
+## Placing the corresponding author
+
+Who corresponds comes from another source than the list (held copy, PubMed, OpenAlex), so
+it is placed on the list by name, else by address. Names are compared folded (glyphs,
+trailing initials, double surnames, either order); an address is placed by surname, given
+name, or initials and surname. On the sample, 351 of 359 entries are placed by name and 6 by
+address; 2 addresses (`wuyh@`, `castef01@`) stay unplaced and are kept as the paper's
+`correspondence_emails`. A named author who cannot be placed leaves the others unknown, not
+false.
+
+## ORCID addresses
+
+A corresponding author no source gave an address takes the verified public addresses on
+their ORCID record (cache `orcid-emails`, one file per iD). On the sample 98 of 354
+corresponding authors had an iD and no address; ORCID gave one for 15, taking the share
+with an address from 69% to 74%. An ORCID address is the researcher's current one, which may
+not be the paper's.
+
 ## Decisions
 
 - Universities are ROR organizations; an affiliation keeps its text, and one the registry
