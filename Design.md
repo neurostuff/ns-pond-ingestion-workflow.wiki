@@ -227,6 +227,12 @@ are any, into the same payload plus a `prose` collection; `space` then reads
 the analyses artifact it passed through and `space` keys its fingerprint on
 that, so switching prose on leaves processed articles fresh.
 
+`metadata` also decides each paper's corresponding authors and their emails, beside
+its licences ([#144](PR-144-Corresponding-Authors)). It reads them from the held copies
+-- JATS, Elsevier full text, a PDF's extracted text, the page ACE holds -- then PubMed's
+affiliations, then OpenAlex. The first source that pairs a name with an email speaks.
+A PDF's extraction is part of the metadata fingerprint for this.
+
 `reflist` and `references` run only when named (`--stage`), since nothing
 downstream reads them yet ([#58](PR-58-References-And-Citations),
 [#60](PR-60-Crossref-Reference-Lists)). `references` keeps, for each extraction, the

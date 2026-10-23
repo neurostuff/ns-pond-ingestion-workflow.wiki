@@ -16,6 +16,7 @@ those rather than adding a second copy of them.
 | [#59 Text refresh](PR-59-Text-Refresh) | added `ingest refresh-text`, and rebuilt 381,005 JATS texts with their superscripts without re-running a stage | — |
 | [#60 Crossref reference lists](PR-60-Crossref-Reference-Lists) | added a `reflist` stage: Crossref's list, named by OpenAlex, for sources that mark nothing and entries without DOIs | — |
 | [#119 Search provenance](PR-119-Search-Provenance) | kept each `add --search` run in the catalog and added `ingest searches` to select its articles by provider | — |
+| [#144 Corresponding authors](PR-144-Corresponding-Authors) | read each paper's corresponding authors and their emails from every source, one extractor per source | — |
 
 ## Adding one
 

@@ -26,6 +26,8 @@
 
 **[#119 Search provenance](PR-119-Search-Provenance)**
 
+**[#144 Corresponding authors](PR-144-Corresponding-Authors)**
+
 ---
 
 [Repo](https://github.com/neurostuff/ns-pond-ingestion-workflow)
