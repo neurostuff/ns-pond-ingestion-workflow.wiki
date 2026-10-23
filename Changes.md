@@ -17,6 +17,7 @@ those rather than adding a second copy of them.
 | [#60 Crossref reference lists](PR-60-Crossref-Reference-Lists) | added a `reflist` stage: Crossref's list, named by OpenAlex, for sources that mark nothing and entries without DOIs | — |
 | [#119 Search provenance](PR-119-Search-Provenance) | kept each `add --search` run in the catalog and added `ingest searches` to select its articles by provider | — |
 | [#144 Corresponding authors](PR-144-Corresponding-Authors) | read each paper's corresponding authors and their emails from every source, one extractor per source | — |
+| [#148 Structured authors](PR-148-Structured-Authors) | wrote each paper's authors with ORCID and OpenAlex ids, affiliations with ROR institutions, and correspondence | — |
 
 ## Adding one
 

@@ -232,6 +232,10 @@ its licences ([#144](PR-144-Corresponding-Authors)). It reads them from the held
 -- JATS, Elsevier full text, a PDF's extracted text, the page ACE holds -- then PubMed's
 affiliations, then OpenAlex. The first source that pairs a name with an email speaks.
 A PDF's extraction is part of the metadata fingerprint for this.
+It also decides the author list ([#148](PR-148-Structured-Authors)): OpenAlex's, with
+each author's ORCID iD, OpenAlex id and affiliations tied to ROR institutions, else
+PubMed's, with PubMed filling what OpenAlex leaves out. The corresponding authors are
+marked on that list, and the parsed paper carries it whole.
 
 `reflist` and `references` run only when named (`--stage`), since nothing
 downstream reads them yet ([#58](PR-58-References-And-Citations),

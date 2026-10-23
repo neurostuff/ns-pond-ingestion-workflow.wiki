@@ -28,6 +28,8 @@
 
 **[#144 Corresponding authors](PR-144-Corresponding-Authors)**
 
+**[#148 Structured authors](PR-148-Structured-Authors)**
+
 ---
 
 [Repo](https://github.com/neurostuff/ns-pond-ingestion-workflow)
