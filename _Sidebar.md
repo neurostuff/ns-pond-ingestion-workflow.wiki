@@ -32,6 +32,8 @@
 
 **[#154 Crossref batched lookup](PR-154-Crossref-Batched-Lookup)**
 
+**[#158 Registry batched lookup](PR-158-Registry-Batched-Lookup)**
+
 ---
 
 [Repo](https://github.com/neurostuff/ns-pond-ingestion-workflow)

@@ -19,6 +19,7 @@ those rather than adding a second copy of them.
 | [#144 Corresponding authors](PR-144-Corresponding-Authors) | read each paper's corresponding authors and their emails from every source, one extractor per source | — |
 | [#148 Structured authors](PR-148-Structured-Authors) | wrote each paper's authors with ORCID and OpenAlex ids, affiliations with ROR institutions, and correspondence | — |
 | [#154 Crossref batched lookup](PR-154-Crossref-Batched-Lookup) | asked Crossref of many DOIs per query, packed by size, and saved the id lookup every 500 articles: 30× faster, resumable | — |
+| [#158 Registry batched lookup](PR-158-Registry-Batched-Lookup) | read the registration checks' DOI records from one Crossref list query instead of doi.org one at a time: 11× faster, same decisions | — |
 
 ## Adding one
 
