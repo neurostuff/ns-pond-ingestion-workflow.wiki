@@ -30,6 +30,8 @@
 
 **[#148 Structured authors](PR-148-Structured-Authors)**
 
+**[#154 Crossref batched lookup](PR-154-Crossref-Batched-Lookup)**
+
 ---
 
 [Repo](https://github.com/neurostuff/ns-pond-ingestion-workflow)
