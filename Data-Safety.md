@@ -109,6 +109,15 @@ it with `--manifest` or `--limit`, and check with `--dry-run` first:
 ingest run --stage download --refresh download --manifest small.jsonl --dry-run
 ```
 
+## Respelling licence ids in the catalog
+
+`scripts/rewrite_license_ids.py` writes into the catalog itself, so `--apply` takes a
+`--backup` path that must not exist yet and copies the catalog there before it writes
+([#167](PR-167-Neurostore-Handoff-And-Links)). It never edits a blob in place: a
+respelled payload is a new blob, and only the metadata rows' `blob` and `summary` change,
+so restoring the backup undoes it whole. Run the dry run first, with the pipeline
+stopped.
+
 ## Rewriting text in the corpus
 
 `ingest refresh-text` writes into the corpus, but only to

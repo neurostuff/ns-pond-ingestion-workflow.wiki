@@ -65,6 +65,28 @@ by code that has them. The schema version does not change, so no backup copy is
 taken and earlier code still opens the catalog and ignores them. Searches run
 before they existed were not kept ([#119](PR-119-Search-Provenance)).
 
+## Licence ids respelled (#167)
+
+study_schema paper-parse 0.11.0 spells each licence id as its member name (`cc_by`,
+`all_rights_reserved`, was `cc-by`, `all-rights-reserved`)
+([#167](PR-167-Neurostore-Handoff-And-Links)). The metadata the catalog stored before then
+holds the old spelling, which no longer validates, so sync cannot read it. Once, with the
+pipeline stopped and before it runs with this code:
+
+```bash
+python scripts/rewrite_license_ids.py <catalog root>                        # dry run
+python scripts/rewrite_license_ids.py <catalog root> --apply --backup <path>
+```
+
+The dry run opens the catalog read-only and counts what it would rewrite by former id.
+`--apply` first copies the catalog to `--backup`, then writes each respelled payload as a
+new blob and changes only the metadata rows' `blob` and `summary`. A row it cannot
+respell safely is left alone and printed with why, and a second run finds nothing to do.
+
+`PAPER_PARSE_VERSION` 13 then re-syncs every article, and every one is uploaded again,
+with its text. ns-pond and neurostore deploy together, since each refuses the other's
+schema version; neurostore respells the ids it stored in its own migration.
+
 ## Rolling back
 
 Delete the catalog directory. It holds no unique data — every artifact points at

@@ -202,7 +202,7 @@ becoming unreachable.
 ### The stages, in order
 
 ```
-download → extract → [reflist] → [references] → [passages] → metadata → triage → analyses → [prose] → [resolve] → space → upload → sync
+download → extract → [reflist] → references → links → linkprobe → [passages] → metadata → notices → triage → analyses → [prose] → [resolve] → roles → space → sync → upload
 ```
 
 Each stage requires the one before it, except that `triage` needs both the
@@ -237,9 +237,10 @@ each author's ORCID iD, OpenAlex id and affiliations tied to ROR institutions, e
 PubMed's, with PubMed filling what OpenAlex leaves out. The corresponding authors are
 marked on that list, and the parsed paper carries it whole.
 
-`reflist` and `references` run only when named (`--stage`), since nothing
-downstream reads them yet ([#58](PR-58-References-And-Citations),
-[#60](PR-60-Crossref-Reference-Lists)). `references` keeps, for each extraction, the
+`reflist` runs only when named (`--stage`). `references` runs by default, since the
+parsed paper carries its list and a link can name an entry of it
+([#58](PR-58-References-And-Citations), [#60](PR-60-Crossref-Reference-Lists),
+[#167](PR-167-Neurostore-Handoff-And-Links)). It keeps, for each extraction, the
 reference list and every in-text citation with offsets for the marker and its
 sentence in that extraction's text:
 - XML links are exact (`xref`, `ce:cross-ref`);
@@ -248,6 +249,23 @@ sentence in that extraction's text:
   list.
 
 `reflist` fetches that list by DOI, and OpenAlex names its bare-DOI entries.
+
+`links` and `linkprobe` find each paper's links and whether the data they name holds
+NIfTI files ([#167](PR-167-Neurostore-Handoff-And-Links)). `links` uses no network: it
+reads the source's markup, a URL pattern over the text, the supplementary material and
+the reference list's dataset DOIs, and keeps each occurrence's offsets in the synced
+text, so a link's section, `data_availability` among them, comes from the parsed paper.
+`linkprobe` asks OSF for a project's file listing and OpenNeuro for a snapshot's
+modalities, and records `has_nifti` with what it saw and when. An answer that could still
+change (no NIfTI seen, or the project private or gone) is asked again after 90 days; a
+NIfTI seen is kept. Sync writes the links into the parsed paper, and its fingerprint
+takes the probe's answers, so an article goes back to neurostore only when one changed.
+
+`upload` posts the parsed paper, the coordinate parse and the text to neurostore's
+`study-schema-uploads` route. neurostore takes ownership of the base study, keeps the
+text as one of its full texts and the licences as categories, and stores each link. A
+`SCHEMA_VERSION` refusal stops the run rather than failing each paper, and an upload
+neurostore followed through a merge counts as uploaded.
 
 `download` and `extract` remain thin adapters over the four existing
 extractors — the heterogeneity of pubget / elsevier / ace / pdf is the reason

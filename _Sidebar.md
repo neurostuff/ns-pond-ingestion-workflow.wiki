@@ -34,6 +34,8 @@
 
 **[#158 Registry batched lookup](PR-158-Registry-Batched-Lookup)**
 
+**[#167 Neurostore handoff and paper links](PR-167-Neurostore-Handoff-And-Links)**
+
 ---
 
 [Repo](https://github.com/neurostuff/ns-pond-ingestion-workflow)
