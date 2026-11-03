@@ -21,6 +21,7 @@ those rather than adding a second copy of them.
 | [#154 Crossref batched lookup](PR-154-Crossref-Batched-Lookup) | asked Crossref of many DOIs per query, packed by size, and saved the id lookup every 500 articles: 30× faster, resumable | — |
 | [#158 Registry batched lookup](PR-158-Registry-Batched-Lookup) | read the registration checks' DOI records from one Crossref list query instead of doi.org one at a time: 11× faster, same decisions | — |
 | [#167 Neurostore handoff and paper links](PR-167-Neurostore-Handoff-And-Links) | sent the text and licences to neurostore with one licence spelling, and added `links` and `linkprobe`: each paper's links, and whether its OSF and OpenNeuro data hold NIfTI files | — |
+| [#189 MinerU PDF extractor](PR-189-MinerU-PDF-Extractor) | read every PDF with MinerU first, from the page image, and with Docling only what MinerU cannot read: 98% of ACE's coordinates on symbol-as-digit PDFs, against 15% | — |
 
 ## Adding one
 

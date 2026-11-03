@@ -36,6 +36,8 @@
 
 **[#167 Neurostore handoff and paper links](PR-167-Neurostore-Handoff-And-Links)**
 
+**[#189 MinerU PDF extractor](PR-189-MinerU-PDF-Extractor)**
+
 ---
 
 [Repo](https://github.com/neurostuff/ns-pond-ingestion-workflow)
