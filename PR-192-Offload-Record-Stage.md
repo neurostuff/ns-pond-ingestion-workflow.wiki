@@ -73,7 +73,13 @@ and never prompts, and stops when the connection is closed.
 
 ## Smoke test, Vista gh-dev, 2026-11-04
 
-SMOKE
+Against the catalog copy, 18 papers: `setup` passed every check (serve and train environments
+match `infer-vista` and `merge-vista`, base model, directories, partition); `export` took 20 due
+articles (61,440 already fresh) into one shard of 18 and 2 skipped as over 46k tokens; `push`
+copied the bundle and the adapter at its commit in 67 s. `submit` found a bug: TACC's submit filter
+prints a banner on stdout before sbatch's job id, so the id was not read and the shard would have
+been submitted twice; it is now read from the last line, and the cluster tests replay the banner.
+Job 1122428 is queued on gh-dev; the run and its pull are still to come.
 
 ## Not done here
 
