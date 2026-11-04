@@ -42,6 +42,8 @@
 
 **[#189 MinerU PDF extractor](PR-189-MinerU-PDF-Extractor)**
 
+**[#190 Data sources](PR-190-Data-Sources)**
+
 ---
 
 [Repo](https://github.com/neurostuff/ns-pond-ingestion-workflow)

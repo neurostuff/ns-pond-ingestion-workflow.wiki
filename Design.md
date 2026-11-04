@@ -202,7 +202,7 @@ becoming unreachable.
 ### The stages, in order
 
 ```
-download → extract → [reflist] → references → links → linkprobe → [passages] → metadata → notices → triage → analyses → [prose] → [resolve] → roles → space → sync → upload
+download → extract → [reflist] → references → links → linkprobe → [passages] → metadata → notices → triage → analyses → [prose] → [resolve] → roles → space → sync → upload → datasources
 ```
 
 Each stage requires the one before it, except that `triage` needs both the
@@ -266,6 +266,16 @@ takes the probe's answers, so an article goes back to neurostore only when one c
 text as one of its full texts and the licences as categories, and stores each link. A
 `SCHEMA_VERSION` refusal stops the run rather than failing each paper, and an upload
 neurostore followed through a merge counts as uploaded.
+
+`datasources` reads the text of each paper sync wrote and did not retract, and records
+the studies, consortia and repositories it names ([#190](PR-190-Data-Sources)). Each hit's
+sentence says whether the paper's data came from the source, went to it, or only borrowed
+its protocol or template, so a match is `used`, `deposited`, `borrowed`, `mentioned`,
+`references_only` or `unsectioned`. It searches for the dictionary `ingest data-sources pull`
+keeps in the catalog, made from the curated TSV alone: re3data's, SciCrunch's and JPND's
+records add ids to the entries they join, and the rest are candidates for the TSV. Its
+fingerprint carries the dictionary's digest. No stage reads it; `ingest data-sources export`
+writes the matches for neurostore's `manage data-sources link-matches`.
 
 `download` and `extract` remain thin adapters over the four existing
 extractors — the heterogeneity of pubget / elsevier / ace / pdf is the reason
