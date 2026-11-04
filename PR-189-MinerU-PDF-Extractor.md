@@ -24,9 +24,11 @@ row. Run dir: `staging/mineru-vs-docling-20261103/` (README, `src/score.py`).
 | Docling, full-page RapidOCR | 81 (13%) | 0 | 24 min (CPU OCR) |
 | MinerU `--tier advanced` | 630 (98%) | 533 | 10 min, one RTX 3070 |
 | MinerU `--tier advanced --ocr-mode ocr` | 630 | 533 | 12 min |
+| Docling VLM pipeline (granite-docling-258M), 2026-11-04 | 465 (72%) | 395 | 67 min |
 
 **25 PDFs extract kept** (15 open-access, 10 Wiley; 530 triplets, 470 negative):
-Docling 432, MinerU 529. MinerU found fewer than Docling in no article.
+Docling 432, Docling VLM pipeline 459, MinerU 529. MinerU found fewer than either
+Docling in no article.
 
 - **MinerU's misses are not its errors.** On the set-aside PDFs, all 13 were ACE
   combining x, y and z across side-by-side column groups. On the kept PDFs, the one
@@ -36,6 +38,12 @@ Docling 432, MinerU 529. MinerU found fewer than Docling in no article.
   detector. The set-aside count understates how many tables are garbled.
 - **Full-page OCR does not fix Docling's tables.** It fixed the prose, but table
   cells still read `250 22 28` for `-50 22 28`.
+- **Docling's own VLM pipeline is the like-for-like test, and it still loses.** It
+  reads page images, as MinerU does, and fixes most signs. But it found fewer than
+  MinerU in 31 of 50 articles and more in none. It failed on one PDF outright, dropped
+  a table's body or a whole column in others, and misread cells elsewhere: a lost
+  sign, a Brodmann area merged into x, rows run together. It took 159 s an article
+  against MinerU's 25 s.
 - **The prose needs `--ocr-mode ocr`.** In its default mode MinerU still takes
   prose from the text layer (`P 5 0.38`); with `--ocr-mode ocr` that dropped to
   zero. The tables are the same either way, so the pipeline uses `ocr`.
