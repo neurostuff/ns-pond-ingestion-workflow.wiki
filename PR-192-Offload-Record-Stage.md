@@ -79,7 +79,24 @@ articles (61,440 already fresh) into one shard of 18 and 2 skipped as over 46k t
 copied the bundle and the adapter at its commit in 67 s. `submit` found a bug: TACC's submit filter
 prints a banner on stdout before sbatch's job id, so the id was not read and the shard would have
 been submitted twice; it is now read from the last line, and the cluster tests replay the banner.
-Job 1122428 is queued on gh-dev; the run and its pull are still to come.
+
+Job 1122428 ran on gh-dev in 16 min 36 s: merging the adapter into the base took 3 min (load,
+merge, save; the MTP tensors copied, the vision tower left out), vLLM came up at 880 s, and the
+18 requests took 107 s (71,127 output tokens). `pull` imported 14 ok, 4 refused (failing the
+extraction-record schema) and the 2 skipped. The 18 were the papers due on the copy, which are
+the backfill's refusals, so the shard is a sample of the hard cases:
+
+| paper's backfill result | papers | now |
+|---|---|---|
+| text hash differed from the parse | 10 | ok, made from the parse's text |
+| named parse keys the parse lacks | 1 | ok |
+| failed the schema | 4 | failed the schema again, at the same analyses |
+| no record | 3 | ok |
+
+The 4 schema failures are the model's (details of a conjunction, a decoding, an "other"
+analysis, a missing `measure`), as in the 1,101 the backfill refused. The copy's `runs` table
+was given its `fit` column by hand before the pull; the smoke bundle predates run ids by
+identity, so its run is `ns-27b-e-20261104-2048`.
 
 ## Not done here
 
