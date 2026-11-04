@@ -85,12 +85,24 @@ come from pondie's job configs and `VISTA-JOURNAL.md`:
 
 | run | stage | made by | from |
 |---|---|---|---|
-| `ns-27b-e-20261028-s000` | record | Qwen/Qwen3.8-27B + `r3-27b-full/adapter-final`, setup e, `max_len` 49,152 | shard s000 |
+| `ns-27b-e-20261028-s000` | record | Qwen/Qwen3.8-27B + `jdkent/qwen3.8-27b-ns-record`, setup e, `max_len` 49,152 | shard s000 |
 | `ns-27b-e-20261028` | record | same, `max_len` 65,536 | s001–s084 |
 | `ns-27b-e-20261030` | record | same | s085–s103, jobs 1110622–1110640 |
 | `ns-27b-e-20261031` | record | same | s104–s136, jobs 1112034– |
-| `ns-ev1-20261102` | evidence | numind/NuExtract3 + `ev1-full/adapter-final` | `set-20261101-ev1` |
+| `ns-ev1-20261102` | evidence | numind/NuExtract3 + `jdkent/nuextract3-ns-evidence` | `set-20261101-ev1` |
 | `astra-norm-20261031` | normalize | SapBERT + MiniLM + MONDO + taskcat, MONDO 2026-09-01 | `astra_norm/out_all/current` |
+
+**Weights.** Both adapters are private Hub repos, tagged `v1`, and each run names its
+adapter as `repo@commit`:
+
+| adapter | repo | commit |
+|---|---|---|
+| `r3-27b-full/adapter-final` | `jdkent/qwen3.8-27b-ns-record` | `dbfd846bd3e1259039eb2f3117dc12bd733c640a` |
+| `ev1-full/adapter-final` | `jdkent/nuextract3-ns-evidence` | `ea9be65e535cec75ba9a03dc637352b96d07e9b6` |
+
+Each repo holds the adapter as trained on Vista (sha256 checked on Vista, on beast and on
+the Hub), its training config and log, and a card. Its `adapter_config.json` names the base
+model by its Hub id and revision, where the trained copy named a Vista path.
 
 **Text hash.** The records carry none. The converter reads the `Text:` of the prompt the
 paper's shard sent and compares it with the parse's text file decoded the way the prompt
