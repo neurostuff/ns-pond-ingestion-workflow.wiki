@@ -46,6 +46,10 @@
 
 **[#191 Runs and coverage](PR-191-Runs-And-Coverage)**
 
+**[#192 Offloaded record stage](PR-192-Offload-Record-Stage)**
+
+**[#193 Offloaded evidence stage](PR-193-Offload-Evidence-Stage)**
+
 ---
 
 [Repo](https://github.com/neurostuff/ns-pond-ingestion-workflow)

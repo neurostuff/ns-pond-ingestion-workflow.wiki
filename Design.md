@@ -212,7 +212,10 @@ table: model, adapter, prompt, code commit, machine and job config). Their plans
 never have work: what is missing or stale waits for an offload import. A record is
 fresh while the parse's text and the parse keys it names are unchanged; evidence and
 normalization while the record they read is the article's current one.
-`ingest offload import` refuses a row whose text hash or parse keys are not the
+`ingest offload export`, `push`, `submit`, `status` and `pull` make a run: a bundle of requests
+built with pondie-astra (the prompts the models were trained on), shipped to a machine in
+`machines:`, run as Slurm jobs, and imported back ([#192](PR-192-Offload-Record-Stage),
+[#193](PR-193-Offload-Evidence-Stage)). `ingest offload import` refuses a row whose text hash or parse keys are not the
 parse's, whose record fails study_schema, or that read another record. `ingest runs
 list` lists the runs, and `ingest report coverage` counts articles by stage, source,
 run, model and status, and the uploaded studies changed since their upload.
