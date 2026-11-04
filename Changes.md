@@ -23,6 +23,7 @@ those rather than adding a second copy of them.
 | [#167 Neurostore handoff and paper links](PR-167-Neurostore-Handoff-And-Links) | sent the text and licences to neurostore with one licence spelling, and added `links` and `linkprobe`: each paper's links, and whether its OSF and OpenNeuro data hold NIfTI files | — |
 | [#189 MinerU PDF extractor](PR-189-MinerU-PDF-Extractor) | read every PDF with MinerU first, from the page image, and with Docling only what MinerU cannot read: 98% of ACE's coordinates on symbol-as-digit PDFs, against 15% | — |
 | [#190 Data sources](PR-190-Data-Sources) | pulled data-source catalogues into the catalog and added a `datasources` stage naming the studies and repositories each uploaded paper used: a `used` match for 6.7% of papers, 68% of them papers that used the source's data | — |
+| [#191 Runs and coverage](PR-191-Runs-And-Coverage) | kept each run made away from ns-pond in a `runs` table, added the `record`, `evidence` and `normalize` stages it imports into, and `ingest report coverage` | — |
 
 ## Adding one
 

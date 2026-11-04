@@ -65,6 +65,14 @@ by code that has them. The schema version does not change, so no backup copy is
 taken and earlier code still opens the catalog and ignores them. Searches run
 before they existed were not kept ([#119](PR-119-Search-Provenance)).
 
+## Schema v5: runs (#191)
+
+Opening a v4 catalog with this code adds the `runs` table and `artifacts.run_id`, in
+place and with no backup copy, since nothing is rewritten
+([#191](PR-191-Runs-And-Coverage)). It took 18 s on a copy of the production catalog
+(8.6M artifacts). Earlier code refuses a v5 catalog, so every checkout that opens it
+must be updated with it.
+
 ## Licence ids respelled (#167)
 
 study_schema paper-parse 0.11.0 spells each licence id as its member name (`cc_by`,

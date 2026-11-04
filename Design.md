@@ -202,8 +202,20 @@ becoming unreachable.
 ### The stages, in order
 
 ```
-download → extract → [reflist] → references → links → linkprobe → [passages] → metadata → notices → triage → analyses → [prose] → [resolve] → roles → space → sync → upload → datasources
+download → extract → [reflist] → references → links → linkprobe → [passages] → metadata → notices → triage → analyses → [prose] → [resolve] → roles → space → sync → [record] → [evidence] → [normalize] → upload → datasources
 ```
+
+`record`, `evidence` and `normalize` run away from ns-pond and are imported
+([#191](PR-191-Runs-And-Coverage)). Each holds one artifact per extractor family, and
+each artifact names the run it came from (`artifacts.run_id`, a row of the `runs`
+table: model, adapter, prompt, code commit, machine and job config). Their plans
+never have work: what is missing or stale waits for an offload import. A record is
+fresh while the parse's text and the parse keys it names are unchanged; evidence and
+normalization while the record they read is the article's current one.
+`ingest offload import` refuses a row whose text hash or parse keys are not the
+parse's, whose record fails study_schema, or that read another record. `ingest runs
+list` lists the runs, and `ingest report coverage` counts articles by stage, source,
+run, model and status, and the uploaded studies changed since their upload.
 
 Each stage requires the one before it, except that `triage` needs both the
 tables `extract` keeps and the abstract `metadata` fetched. `triage` decides
