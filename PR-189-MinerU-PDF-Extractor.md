@@ -67,8 +67,6 @@ Docling 432, MinerU 529. MinerU found fewer than Docling in no article.
   table's header from `<th>`. The leading rows with no digit are marked `<th>`,
   which is the serialiser's own rule for a CSV. A lone cell under the first row
   labels the rows below it (`Social > non-social`), so it is not marked.
-- **The answer is kept.** MinerU's middle JSON is saved as `mineru.json.gz` beside
-  `article.txt`, so the text can be rebuilt without a GPU.
 - **pdf extractor 2 → 3.** Every pdf extraction now reads as stale. `--select
   pending` ignores staleness, so nothing re-runs unless asked.
 
