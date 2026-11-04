@@ -4,6 +4,10 @@
 - [Data safety](Data-Safety)
 - [Migration](Migration)
 
+### Proposals
+
+- [Offloaded stages](Proposal-Offloaded-Stages)
+
 ### [Changes](Changes)
 
 **[#11 Catalog refactor](PR-11-Catalog-Refactor)**
