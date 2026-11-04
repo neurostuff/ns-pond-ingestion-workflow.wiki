@@ -15,16 +15,30 @@ collected. Nothing here calls a model or submits a job.
 Schema v5:
 
 - **`runs`**, one row per run: `run_id`, `kind` (model / migration), `stage`, `source`,
-  `pipeline`, `version`, `model`, `adapter`, `prompt_version`, `schema_version`,
+  `pipeline`, `version`, `model`, `adapter`, `prompt_version`, `schema_version`, `fit`,
   `code_commit`, `machine`, `config` (JSON), `bundle_id`, `created_at`, `imported_at`.
 - **`artifacts.run_id`**, null for the stages ns-pond runs itself.
 
-A run's **identity** is `kind`, `stage`, `source`, `pipeline`, `version`, `model`,
-`adapter`, `prompt_version` and `schema_version`. Where and when it ran, and job settings
-in `config` (shards, `max_len`, vLLM flags), are not part of it, so the four waves of
-27B jobs are four runs with one identity, and a paper re-run in a later wave is not
-stale for that. A `run_id` names one run for good: keeping another identity under it
-is refused.
+A run is its model and inputs. Its **identity** is `kind`, `stage`, `source`, `version`,
+`model`, `adapter`, `prompt_version`, `schema_version` and `fit`. The code that drove it
+(`pipeline`, `code_commit`), where and when it ran, and the job settings in `config`
+(shards, `max_len`, vLLM flags) are not part of it.
+
+One identity is one run under one id, `minted_id` (`<version>-<12 hex of the identity>`).
+A rerun with the same model and inputs, such as the papers a run missed, is that run:
+`ingest offload export` gives the bundle the kept run as it was first kept (its first
+`created_at`, `machine` and `code_commit`), and `record_run` refuses a second id for one
+identity. So the 2026-10-28..31 waves of 27B jobs are one record run, their per-wave
+settings in its `config.waves`. A `run_id` names one run for good: keeping another
+identity under it is refused too.
+
+`fit` is the fingerprint of the fitted model a normalize run assigned with (the contrast
+classifier, citation index and contrast sets). Assigning new papers with an existing fit
+keeps the run; a refit is a new run. The backfilled build fitted and assigned at once,
+so its `fit` is the build's (its `built`, code hashes, parameters and vocabulary).
+
+Neurostore keys a record's config on these runs (neurostore ADR 0018, neurostore-spec
+#121), so a rerun lands in the record's existing config.
 
 ## The stages
 

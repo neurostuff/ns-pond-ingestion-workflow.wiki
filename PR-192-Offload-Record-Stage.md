@@ -13,7 +13,7 @@ One run of one stage on one machine. A directory, the same on both sides:
 
 | file | holds |
 |---|---|
-| `bundle.json` | the run (its `runs` row; `run_id` = bundle id), the run spec, the machine, the shards |
+| `bundle.json` | the run (its `runs` row: the kept run it repeats, or a new one under its `minted_id`; many bundles can make one run), the run spec, the machine, the shards |
 | `inputs/<shard>.jsonl` | per article: `article_id`, `text_sha256`, the parse keys listed, the request as sent (message, chat-template arguments, `max_tokens`), its input tokens |
 | `skipped.jsonl` | articles whose request is over the spec's `max_input_tokens`, imported as skipped |
 | `results/<shard>.jsonl` | per article, written by the job: the answer (a compact record), finish reason, error, tokens, wall time |
