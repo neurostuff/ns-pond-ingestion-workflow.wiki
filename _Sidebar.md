@@ -52,6 +52,8 @@
 
 **[#195 Record upload](PR-195-Record-Upload)**
 
+**[#197 Normalize stage](PR-197-Normalize-Stage)**
+
 ---
 
 [Repo](https://github.com/neurostuff/ns-pond-ingestion-workflow)
