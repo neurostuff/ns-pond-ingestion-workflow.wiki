@@ -32,24 +32,28 @@ Measured on beast with the real 100% fit, while the head fit was also running:
 - One process takes 3.5–9 s per paper after a 42 s load. That's days for 65k papers.
 - `normalize_workers` forks processes after the first paper has loaded the fit, so they share it. With 4 workers, 12 papers took 61 s.
 
-## Blocker for upload: no study_schema accepts a normalized record
+## The old normalized values are made again
 
-| study_schema pin | refuses |
-|---|---|
-| #196's (`b7efbdd`, study_schema#56) | the 27B records' legacy `category_normalized` and `age_unit_normalized` |
-| main's and Neurostore's (`488e1ee`) | the `normalized` sidecars |
+The 27B's records carry the per-field normalizations that study_schema#56 replaced with sidecars:
+- `groups[].age_unit_normalized`;
+- `category_normalized` on every distribution (sex, gender, race, handedness).
 
-The record needs its legacy fields moved into sidecars, and Neurostore needs the same study_schema as ns-pond. Until then every record upload would be answered `422 SCHEMA`.
+#196's pin (`b7efbdd`) refuses them. So before assigning, the stage drops them and runs pondie's `apply_normalized`, which writes each field's `normalized` sidecar and replaces only entries it wrote before. This was decided 2026-11-04 ("just rerun the normalization, overwriting the old normalized values"). pondie's `apply_derived` is not run, because it overwrites model-answered slots such as `is_healthy`. `RENORMALIZE_VERSION` is part of the run's version.
+
+On 200 real evidence records with the real fit, schema errors under `b7efbdd` went from 1,085 to 0, and none failed. 8 workers took 74 s.
+
+**Still needed for upload:** Neurostore pins `488e1ee`, which refuses the `normalized` sidecars. Its pin has to move to `b7efbdd`.
 
 ## Tests
 
-`tests/pipeline/test_normalize_stage.py` has 8 tests on the real paper 26klegjq7mhi, with the library stood in for at its two calls (`describe`, `assign`). They cover:
+`tests/pipeline/test_normalize_stage.py` has 9 tests on the real paper 26klegjq7mhi, with the library stood in for at its two calls (`describe`, `assign`). They cover:
 - what is read;
 - which run is recorded;
 - a new fit;
 - a rerun under the same fit;
 - stale evidence;
 - a failure;
-- the workers.
+- the workers;
+- the old siblings being dropped.
 
 254 tests pass on beast. The real fit was exercised by hand, as described above.
