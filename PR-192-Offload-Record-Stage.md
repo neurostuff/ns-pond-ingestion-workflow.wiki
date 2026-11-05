@@ -54,7 +54,7 @@ and never prompts, and stops when the connection is closed.
 
 - `push` copies the bundle, the job's two scripts, and the adapter from the Hub at its commit,
   checked against the spec's sha256, once per commit (`<work>/adapters/<repo>/<commit>`). The
-  token is `hf_token`; the cluster never holds one.
+  token is `HF_TOKEN`, read from the environment only like every secret; the cluster never holds one.
 - `submit` writes one Slurm script per shard and submits as many as the queue has room for
   under `max_queued`. A shard is submitted once; `--again` resubmits it, and the job resumes
   from its answered rows. It prints an estimate (input tokens over the last measured rate of
