@@ -50,6 +50,8 @@
 
 **[#193 Offloaded evidence stage](PR-193-Offload-Evidence-Stage)**
 
+**[#195 Record upload](PR-195-Record-Upload)**
+
 ---
 
 [Repo](https://github.com/neurostuff/ns-pond-ingestion-workflow)
