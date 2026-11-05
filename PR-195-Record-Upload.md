@@ -15,13 +15,15 @@ Only one source is sent per article. A chain with output at every stage beats on
      "pipeline": {"name": "ns-pond", "version": "<record>+<evidence>+<normalize versions>",
                   "runs": [<each run with output, as the catalog first kept it>]}}
 
+A record whose parse isn't on Neurostore yet waits for `upload`. It is never sent together with the parse (`parse_and_record`), which was decided 2026-11-04 in place of the proposal's choice.
+
 Each run is sent without `config`, `bundle_id` or `imported_at`, because Neurostore refuses fields it doesn't list. Run ids follow from what made the run (#191), and a rerun is sent with the fields it was first kept with. So a rerun lands in the record's existing Neurostore config, and a refit or a new adapter gets a new one.
 
 `run_id` is a hash of the record:
 - Sending the same record again is a replay, and Neurostore changes nothing.
 - A newer record from the same runs replaces the old one in the same config.
 
-The proposal had `run_id` as a hash of the upload fingerprint. The normalize fingerprint covers what normalization read, not what it wrote, so a re-import with different output would reuse the `run_id` and be refused as `RUN_ID_REUSED`.
+Decided 2026-11-04 in place of the proposal's hash of the upload fingerprint. The normalize fingerprint covers what normalization read, not what it wrote, so a re-import with different output would reuse the `run_id` and be refused as `RUN_ID_REUSED`.
 
 The stage's fingerprint covers the API URL, the `parse_id`, each chain artifact's stage and run, and the last artifact's fingerprint.
 
@@ -36,7 +38,6 @@ They are handled as for a parse upload (`neurostore_ingest`):
 ## Not done here
 
 - **Phase 4's normalize artifact.** The stage sends the normalization's payload as the record, which is phase 4's decision (the whole normalized record). Today's imported normalizations are per-study derived tables, so the tests stand in for phase 4's artifact. The PR stays a draft until phase 4 lands.
-- **`parse_and_record`.** A record whose parse isn't on Neurostore yet waits for `upload`; it isn't sent together with the parse.
 - **The staging test.** It runs once staging is running #1910 and phase 4 has landed. First about 200 papers, each checked to come back exactly as sent, then every complete chain, to measure query performance. Nothing goes to production.
 
 ## Tests

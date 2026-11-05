@@ -117,10 +117,8 @@ Refused rows are recorded as `failed`, with a reason. Import also replaces the p
 
 - **Waiting**: a study is uploaded only once its chain is complete: record, evidence and normalization, where `skipped` counts as complete.
 - **Choosing a source**: for each study, upload the highest-preference source whose chain is complete. A complete chain that has output in every stage beats one with a skipped stage. Stages from different sources are never mixed.
-- **What's sent**:
-  - with kind `parse_and_record`, the record goes with the parse;
-  - with kind `record` plus `parse_id`, the record goes alone, when the parse is already on Neurostore.
-- **`run_id`** = hash(upload fingerprint).
+- **What's sent** (decided 2026-11-04, #195): the record goes alone, with kind `record` plus `parse_id`, once `upload` has sent its parse. It is never sent together with the parse (`parse_and_record`), so parses keep a single path, with `upload`'s gate.
+- **`run_id`** = a hash of the record (decided 2026-11-04, #195), not of the upload fingerprint. The normalize fingerprint covers what normalization read, not what it wrote, so a re-import with different output under the same fingerprint would be refused as `RUN_ID_REUSED`.
 - **One composite Neurostore config per upload**. Its `config_args` lists the three runs as an ADR 0008 provenance wrapper. This needs a change to Neurostore's `_ingest_record`.
 - **Approval**: first uploads and re-uploads after any stage changes both wait for your approval in the ns-pond session. The coverage report shows "N studies changed since upload, by stage".
 
