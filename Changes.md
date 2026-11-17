@@ -28,6 +28,7 @@ those rather than adding a second copy of them.
 | [#193 Offloaded evidence stage](PR-193-Offload-Evidence-Stage) | ran ev1 evidence the same way, on LS6, from each article's current record, merged back on pull | — |
 | [#195 Record upload](PR-195-Record-Upload) | added `record_upload`: each article's complete chain sent to Neurostore as one record, with the runs that made it | — |
 | [#197 Normalize stage](PR-197-Normalize-Stage) | ran `normalize` in ns-pond against a saved fit: each evidence record assigned, its run the fit and the assign code | — |
+| [#221 Supplementary material](PR-221-Supplements) | added a `supplements` stage: each article's supplementary files from PMC, Elsevier, Springer and publisher pages, read and appended to its extraction; on 600 articles +20% analyses, +22% points | — |
 
 ## Adding one
 

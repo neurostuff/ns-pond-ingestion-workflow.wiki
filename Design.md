@@ -202,8 +202,14 @@ becoming unreachable.
 ### The stages, in order
 
 ```
-download → extract → [reflist] → references → links → linkprobe → [passages] → metadata → notices → triage → analyses → [prose] → [resolve] → roles → space → sync → [record] → [evidence] → [normalize] → upload → datasources
+download → supplements → extract → [reflist] → references → links → linkprobe → [passages] → metadata → notices → triage → analyses → [prose] → [resolve] → roles → space → sync → [record] → [evidence] → [normalize] → upload → datasources
 ```
+
+`supplements` fetches and reads each article's supplementary files (PMC's Cloud Service by
+PMCID, a stored Elsevier XML's objects, a stored Springer JATS, a stored publisher page), and
+`extract` appends them after the extraction's text and tables, so every later stage reads the
+article and its supplements as one ([#221](PR-221-Supplements)). An article without any keeps
+its extraction fingerprint.
 
 `record`, `evidence` and `normalize` run away from ns-pond and are imported
 ([#191](PR-191-Runs-And-Coverage)). Each holds one artifact per extractor family, and

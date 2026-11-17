@@ -54,6 +54,8 @@
 
 **[#197 Normalize stage](PR-197-Normalize-Stage)**
 
+**[#221 Supplementary material](PR-221-Supplements)**
+
 ---
 
 [Repo](https://github.com/neurostuff/ns-pond-ingestion-workflow)
