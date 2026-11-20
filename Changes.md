@@ -29,6 +29,7 @@ those rather than adding a second copy of them.
 | [#195 Record upload](PR-195-Record-Upload) | added `record_upload`: each article's complete chain sent to Neurostore as one record, with the runs that made it | — |
 | [#197 Normalize stage](PR-197-Normalize-Stage) | ran `normalize` in ns-pond against a saved fit: each evidence record assigned, its run the fit and the assign code | — |
 | [#221 Supplementary material](PR-221-Supplements) | added a `supplements` stage: each article's supplementary files from PMC, Elsevier, Springer and publisher pages, read and appended to its extraction; on 600 articles +20% analyses, +22% points | — |
+| [#228 Acquisition modality](PR-228-Acquisition-Modality) | gave each acquisition's modality a closed-vocabulary sidecar: the schema's values plus `ct`, `ieeg`, `physiological` and `mrs`, and a bare MRI read from its analyses' measures | — |
 
 ## Adding one
 

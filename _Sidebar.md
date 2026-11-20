@@ -56,6 +56,8 @@
 
 **[#221 Supplementary material](PR-221-Supplements)**
 
+**[#228 Acquisition modality](PR-228-Acquisition-Modality)**
+
 ---
 
 [Repo](https://github.com/neurostuff/ns-pond-ingestion-workflow)
