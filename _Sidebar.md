@@ -58,6 +58,8 @@
 
 **[#228 Acquisition modality](PR-228-Acquisition-Modality)**
 
+**[#229 Base-study modality](PR-229-Base-Study-Modality)**
+
 ---
 
 [Repo](https://github.com/neurostuff/ns-pond-ingestion-workflow)

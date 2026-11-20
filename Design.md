@@ -202,7 +202,7 @@ becoming unreachable.
 ### The stages, in order
 
 ```
-download → supplements → extract → [reflist] → references → links → linkprobe → [passages] → metadata → notices → triage → analyses → [prose] → [resolve] → roles → space → sync → [record] → [evidence] → [normalize] → upload → datasources
+download → supplements → extract → [reflist] → references → links → linkprobe → [passages] → metadata → notices → triage → analyses → [prose] → [resolve] → roles → space → sync → [record] → [evidence] → [normalize] → upload → datasources → [modality]
 ```
 
 `supplements` fetches and reads each article's supplementary files (PMC's Cloud Service by
@@ -297,6 +297,16 @@ keeps in the catalog, made from the curated TSV alone: re3data's, SciCrunch's an
 records add ids to the entries they join, and the rest are candidates for the TSV. Its
 fingerprint carries the dictionary's digest. No stage reads it; `ingest data-sources export`
 writes the matches for neurostore's `manage data-sources link-matches`.
+
+`modality` reads each paper's acquisition modalities for its neurostore base study
+([#229](PR-229-Base-Study-Modality)). It reads every article neurostore knows: one sync
+wrote, or one held under a `neurostore` id, which includes papers with no coordinate tables.
+A paper's modalities are what its normalized records' acquisitions state, read onto the
+`acquisition_modality` vocabulary ([#228](PR-228-Acquisition-Modality)). Where the records
+state none, they are read from the methods section of the extraction triage judges, or from
+the whole text when no heading names one; a review gets no text reading. It runs only when
+named. `ingest modality export` writes one row per base study, a record's reading over the
+text's.
 
 `download` and `extract` remain thin adapters over the four existing
 extractors — the heterogeneity of pubget / elsevier / ace / pdf is the reason
