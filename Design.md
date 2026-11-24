@@ -288,6 +288,16 @@ text as one of its full texts and the licences as categories, and stores each li
 `SCHEMA_VERSION` refusal stops the run rather than failing each paper, and an upload
 neurostore followed through a merge counts as uploaded.
 
+A paper uploaded before goes as a revision of the parse neurostore holds
+([#243](PR-243-Carry-Claims)): each of that parse's analyses gets a verdict (accept, edit,
+split, merge, or omit, with an add for each new analysis), and neurostore copies the claims
+stored against it along the replacing verdicts. Each upload keeps the parse it sent as its
+blob, and its summary keeps the text it read and the revisions since the paper's first
+parse. A paper whose stored parse is not kept, and is not under `upload_revised_root`, is
+held back rather than superseded. A 27B record stays fresh through revisions that carry
+every analysis and keep or extend the text, so only papers with an omit or an add go back
+to the model.
+
 `datasources` reads the text of each paper sync wrote and did not retract, and records
 the studies, consortia and repositories it names ([#190](PR-190-Data-Sources)). Each hit's
 sentence says whether the paper's data came from the source, went to it, or only borrowed

@@ -60,6 +60,8 @@
 
 **[#229 Base-study modality](PR-229-Base-Study-Modality)**
 
+**[#243 Carry claims across a new parse](PR-243-Carry-Claims)**
+
 ---
 
 [Repo](https://github.com/neurostuff/ns-pond-ingestion-workflow)

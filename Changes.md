@@ -31,6 +31,7 @@ those rather than adding a second copy of them.
 | [#221 Supplementary material](PR-221-Supplements) | added a `supplements` stage: each article's supplementary files from PMC, Elsevier, Springer and publisher pages, read and appended to its extraction; on 600 articles +20% analyses, +22% points | — |
 | [#228 Acquisition modality](PR-228-Acquisition-Modality) | gave each acquisition's modality a closed-vocabulary sidecar: the schema's values plus `ct`, `ieeg`, `physiological` and `mrs`, and a bare MRI read from its analyses' measures | — |
 | [#229 Base-study modality](PR-229-Base-Study-Modality) | added a `modality` stage: each Neurostore base study's modalities, from its records or else its methods text, for every paper Neurostore knows; 77% of the papers without one get one | — |
+| [#243 Carry claims across a new parse](PR-243-Carry-Claims) | uploaded a new parse as a revision of the one neurostore holds, so a 27B record's claims follow it: 60% of the papers re-parsed with v23 need no new 27B run | — |
 
 ## Adding one
 
