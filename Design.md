@@ -211,7 +211,7 @@ PMCID, a stored Elsevier XML's objects, a stored Springer JATS, a stored publish
 article and its supplements as one ([#221](PR-221-Supplements)). An article without any keeps
 its extraction fingerprint.
 
-`record`, `evidence` and `normalize` run away from ns-pond and are imported
+`record` and `evidence` run away from ns-pond and are imported
 ([#191](PR-191-Runs-And-Coverage)). Each holds one artifact per extractor family, and
 each artifact names the run it came from (`artifacts.run_id`, a row of the `runs`
 table: model, adapter, prompt, code commit, machine and job config). Their plans
@@ -225,6 +225,15 @@ built with pondie-astra (the prompts the models were trained on), shipped to a m
 parse's, whose record fails study_schema, or that read another record. `ingest runs
 list` lists the runs, and `ingest report coverage` counts articles by stage, source,
 run, model and status, and the uploaded studies changed since their upload.
+
+`normalize` runs in ns-pond against a vLLM server serving task-design v4, or from answers
+an offload run pulled into its answer store ([#258](PR-258-Normalize-Stage-V2)). It reads
+the article's current evidence record (its record when evidence was skipped), asks the model
+for each task's design (factors, condition kinds and atoms, the inventory task, its family
+and confidence), and assembles each analysis's contrast identity from the record's structure
+and that design. Contrast key v2 is (kind, measure, task or family, baseline type); the
+manipulated axes are in the sidecar but not the key. Answers are stored by model and prompt,
+so a rerun under new assembly code asks nothing again.
 
 Each stage requires the one before it, except that `triage` needs both the
 tables `extract` keeps and the abstract `metadata` fetched. `triage` decides

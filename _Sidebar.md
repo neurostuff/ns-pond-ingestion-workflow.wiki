@@ -62,6 +62,8 @@
 
 **[#243 Carry claims across a new parse](PR-243-Carry-Claims)**
 
+**[#258 Normalize stage v2](PR-258-Normalize-Stage-V2)**
+
 ---
 
 [Repo](https://github.com/neurostuff/ns-pond-ingestion-workflow)
