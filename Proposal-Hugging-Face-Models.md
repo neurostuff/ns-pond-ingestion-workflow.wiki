@@ -2,7 +2,7 @@
 
 *Design, 2026-11-27. Nothing on the Hub has changed. PR [#263](https://github.com/neurostuff/ns-pond-ingestion-workflow/pull/263) adds `experiments/hf_models/check_pins.py`, which checks each offload spec's Hub pins. Until James approves the steps at the end, nothing here is done.*
 
-*2026-11-27, later: James created the `neurostuff` org, and the four `jdkent` repos and the `neuro-tables` dataset were transferred and renamed into it (steps 1 and 4 below). Commits, tags and visibility are unchanged. The old ids redirect, pinned downloads included, and `check_pins.py` passes all nine adapter pins through the redirect. The inventory below describes the state before the transfer.*
+*2026-11-27, later: James created the `neurostuff` org, and the four `jdkent` repos and the `neuro-tables` dataset were transferred into it (steps 1 and 4 below), then renamed to the names James chose (below). Commits, tags and visibility are unchanged. Every earlier id redirects, two renames deep and pinned downloads included, and `check_pins.py` passes all nine adapter pins through the redirect. The inventory below describes the state before the transfer.*
 
 ## The question
 
@@ -75,26 +75,26 @@ Checked read-only with beast's `hf` login (user `jdkent`, OAuth token):
 
 ## The scheme
 
-### Repos: `neurostuff/<task>-<base>`, versions as tags
+### Repos: `neurostuff/<name>-<base>`, versions as tags
 
 | model | today | proposed |
 |---|---|---|
-| table parser | `jdkent/nuextract3-neuro-tables` | `neurostuff/tables-nuextract3` |
-| prose coordinates | `jdkent/nuextract3-neuro-prose` | `neurostuff/prose-nuextract3` |
-| set roles | (none) | `neurostuff/roles-minicheck-roberta-large` |
-| study record | `jdkent/qwen3.8-27b-ns-record` | `neurostuff/record-qwen3.8-27b` |
-| evidence | `jdkent/nuextract3-ns-evidence` | `neurostuff/evidence-nuextract3` |
-| task design | (none) | `neurostuff/task-design-nuextract3` |
-| table-parser data | `jdkent/neuro-tables` (dataset) | `neurostuff/tables-nuextract3` (dataset; datasets have their own namespace) |
+| table parser | `jdkent/nuextract3-neuro-tables` | `neurostuff/table-peak-plucker-nuextract3` |
+| prose coordinates | `jdkent/nuextract3-neuro-prose` | `neurostuff/paragraph-peak-picker-nuextract3` |
+| set roles | (none) | `neurostuff/peak-purpose-puzzler-minicheck-roberta-large` |
+| study record | `jdkent/qwen3.8-27b-ns-record` | `neurostuff/who-what-wherezler-qwen3.8-27b` |
+| evidence | `jdkent/nuextract3-ns-evidence` | `neurostuff/says-where-it-says-nuextract3` |
+| task design | (none) | `neurostuff/task-tangle-untangler-nuextract3` |
+| table-parser data | `jdkent/neuro-tables` (dataset) | `neurostuff/table-peak-plucker-nuextract3` (dataset; datasets have their own namespace) |
 
 What stays as it is:
 - **One repo per model, versions as tags.** This is already the rule (models.md, and the tables card).
 - **The tag is the version everywhere.** It is also the `/data2/models/<task>/<version>` folder and the served name's suffix, and version numbers keep counting: the table parser's next tag is v24.
 
 What changes:
-- **Task first.** The org's listing then sorts by what each model does, as `/data2/models/<task>/` already does. Today's names put the base first and mix `neuro-` and `ns-`.
+- **A name that says what the model does, in Dr. Seuss's style.** James chose these on 2026-11-27 from drafts: made-up words, alliteration and rhythm in Seuss's manner, but none of his character names, which Dr. Seuss Enterprises enforces. The first draft used plain task names (`tables-nuextract3`); the repos carried those for a few hours, and those ids redirect too. The served names on beast (`nu-v23`, `nu-prose-v3`, `task-design-v4`) and the `/data2/models/<task>/` folders keep their task names, because the fingerprints hold the served names.
 - **The base model stays in the name.** A new base is a new repo, because a tag cannot change the architecture and a pin names both repos.
-- **Prefixes go.** The org name says what `neuro-` and `ns-` said.
+- **Prefixes go.** The org name says what `neuro-` and `ns-` said. The datasets take their model's name.
 - **One form per repo.** A repo holds an adapter or merged weights, never both. The card's `base_model_relation` says which: `adapter` for the record and evidence LoRAs; `finetune` for the merged NuExtract3 models, whose trained Mamba tensors make an adapter-only load wrong.
 
 Rejected: **transferring the repos under their current names.** It saves nothing, because the Hub redirects a renamed repo the same way as a transferred one, and it would keep the inconsistent names.
@@ -140,7 +140,7 @@ Upstream models are pinned by revision, not mirrored into the org: a copy is one
 
 - **Configs name commits, not tags.** Tags are for people reading the repo. A tag can be moved afterwards (the tables card says the same).
 - **Offload adapters: no change.**
-- **Offload merged weights.** `weights` becomes `neurostuff/task-design-nuextract3@<commit>`, and `weights_sha256` becomes a digest over each shard's sha256. The Hub's LFS metadata gives those without a download, as `check_pins.py` does. The directory on the cluster is derived from the pin, as `merged_dir` already is for adapters. This changes the bundle contract (`CONTRACT_VERSION`). It doesn't change run identity, so `td-v4.json` can switch without making any normalize result stale.
+- **Offload merged weights.** `weights` becomes `neurostuff/task-tangle-untangler-nuextract3@<commit>`, and `weights_sha256` becomes a digest over each shard's sha256. The Hub's LFS metadata gives those without a download, as `check_pins.py` does. The directory on the cluster is derived from the pin, as `merged_dir` already is for adapters. This changes the bundle contract (`CONTRACT_VERSION`). It doesn't change run identity, so `td-v4.json` can switch without making any normalize result stale.
 - **Beast-served models: no change to what ns-pond holds.** The served name stays the identity. promote.sh's `MODEL.md` records the Hub commit and every file's sha256. Add the upload to promote.sh, so a promoted version is a tag on its repo the same day.
 - **In-process models.** `role_model` takes `repo@commit` as well as `path`, downloaded into the HF cache, and its identity becomes a content hash. Make both changes with role-decision v2, which re-runs roles anyway; making them alone re-uploads every article.
 - **SapBERT.** pondie gets a revision constant, part of the embedding cache key and the vocabulary stamp. ns-pond re-pins pondie afterwards (not on #261's branch). Check whether the new stamp makes normalize results stale before merging.
@@ -163,13 +163,13 @@ Members read the org's private repos with their own token, so TACC and beast job
 
 | model | today → new | how | configs and pins that change |
 |---|---|---|---|
-| tables | `jdkent/nuextract3-neuro-tables` → `neurostuff/tables-nuextract3` | transfer and rename; commits keep their sha, and the old id redirects | none in ns-pond (beast serves `/data2/models/nu-tables/v23` as `nu-v23`). The `Release` line of `MODEL.md` on beast, and models.md |
-| tables data | `jdkent/neuro-tables` → `neurostuff/tables-nuextract3` (dataset) | transfer and rename | the tables card's `datasets:`, and its `provenance.json` in future versions |
-| prose | `jdkent/nuextract3-neuro-prose` → `neurostuff/prose-nuextract3` | transfer and rename | `MODEL.md` and models.md; the card's link to its tables sibling |
-| record | `jdkent/qwen3.8-27b-ns-record` → `neurostuff/record-qwen3.8-27b` | transfer and rename, private | **none for the seven existing specs**: they keep `jdkent/…@dbfd846…`, which redirects, so their runs keep one identity and the Vista merge is reused. The next record spec names `neurostuff/record-qwen3.8-27b@dbfd846…` |
-| evidence | `jdkent/nuextract3-ns-evidence` → `neurostuff/evidence-nuextract3` | transfer and rename, private | none for `ns-ev1*.json`; the next evidence spec names the new id |
-| task design v4 | beast `/data2/models/task-design/v4/weights` → `neurostuff/task-design-nuextract3` tag v4 | upload | `td-v4.json`: `weights` and `weights_sha256` become the Hub pin, after the contract change. `MODEL.md` and models.md |
-| roles v1 | beast `/data2/models/role-decision/v1/weights` → `neurostuff/roles-minicheck-roberta-large` tag v1 | upload | none now. The 13 beast configs' `role_model` switch to `repo@commit` with v2 |
+| tables | `jdkent/nuextract3-neuro-tables` → `neurostuff/table-peak-plucker-nuextract3` | transfer and rename; commits keep their sha, and the old id redirects | none in ns-pond (beast serves `/data2/models/nu-tables/v23` as `nu-v23`). The `Release` line of `MODEL.md` on beast, and models.md |
+| tables data | `jdkent/neuro-tables` → `neurostuff/table-peak-plucker-nuextract3` (dataset) | transfer and rename | the tables card's `datasets:`, and its `provenance.json` in future versions |
+| prose | `jdkent/nuextract3-neuro-prose` → `neurostuff/paragraph-peak-picker-nuextract3` | transfer and rename | `MODEL.md` and models.md; the card's link to its tables sibling |
+| record | `jdkent/qwen3.8-27b-ns-record` → `neurostuff/who-what-wherezler-qwen3.8-27b` | transfer and rename, private | **none for the seven existing specs**: they keep `jdkent/…@dbfd846…`, which redirects, so their runs keep one identity and the Vista merge is reused. The next record spec names `neurostuff/who-what-wherezler-qwen3.8-27b@dbfd846…` |
+| evidence | `jdkent/nuextract3-ns-evidence` → `neurostuff/says-where-it-says-nuextract3` | transfer and rename, private | none for `ns-ev1*.json`; the next evidence spec names the new id |
+| task design v4 | beast `/data2/models/task-design/v4/weights` → `neurostuff/task-tangle-untangler-nuextract3` tag v4 | upload | `td-v4.json`: `weights` and `weights_sha256` become the Hub pin, after the contract change. `MODEL.md` and models.md |
+| roles v1 | beast `/data2/models/role-decision/v1/weights` → `neurostuff/peak-purpose-puzzler-minicheck-roberta-large` tag v1 | upload | none now. The 13 beast configs' `role_model` switch to `repo@commit` with v2 |
 | SapBERT | unpinned | pondie PR, then an ns-pond re-pin of pondie | `pyproject.toml`'s pondie pins |
 | MinerU, Docling | unrecorded | record the revisions | models.md; later the `extract` fingerprint |
 | v14, v19 repos, old datasets, `astra-normalization-fixed` | stay with `jdkent` | none | none |
