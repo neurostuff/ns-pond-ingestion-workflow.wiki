@@ -2,7 +2,7 @@
 
 *Design, 2026-11-27. Nothing on the Hub has changed. PR [#263](https://github.com/neurostuff/ns-pond-ingestion-workflow/pull/263) adds `experiments/hf_models/check_pins.py`, which checks each offload spec's Hub pins. Until James approves the steps at the end, nothing here is done.*
 
-*2026-11-27, later: James created the `neurostuff` org, and the four `jdkent` repos and the `neuro-tables` dataset were transferred into it (steps 1 and 4 below), then renamed to the names James chose (below). Commits, tags and visibility are unchanged. Every earlier id redirects, two renames deep and pinned downloads included, and `check_pins.py` passes all nine adapter pins through the redirect. The inventory below describes the state before the transfer.*
+*2026-11-27, later: James created the `neurostuff` org, and the four `jdkent` repos and the `neuro-tables` dataset were transferred into it (steps 1 and 4 below), then renamed to the names James chose (below). Task design v4 and roles v1 were uploaded private, and all six repos got rewritten cards (steps 5 and 6). Commits, tags and visibility are unchanged. Every earlier id redirects, two renames deep and pinned downloads included, and `check_pins.py` passes all nine adapter pins through the redirect. The inventory below describes the state before the transfer.*
 
 ## The question
 
@@ -182,8 +182,8 @@ A transfer keeps every commit. After each one, run `check_pins.py`: every spec m
 2. **Approve or change the repo names** above.
 3. **Decide public or private** for each model, the record and evidence adapters first (OpenAI's terms on Astra's records), then roles and task design.
 4. ~~**Transfer and rename the four repos and the dataset.**~~ Done 2026-11-27. `check_pins.py` passes. A pinned `snapshot_download` through each old adapter id, the call `ingest offload push` makes, also works. An actual offload push has not run since.
-5. **Upload task design v4 and roles v1** as new repos (private first), tags v4 and v1.
-6. **Write or refresh the six cards** to the template, and set `base_model_relation`.
+5. ~~**Upload task design v4 and roles v1**~~ Done 2026-11-27, both private: `task-tangle-untangler-nuextract3@v4` (`430a3cb`) and `peak-purpose-puzzler-minicheck-roberta-large@v1` (`4b4c8e8`). Each has its `MODEL.md` beside the weights, and every LFS file's sha256 matches it.
+6. ~~**Write or refresh the six cards**~~ Done 2026-11-27. Each card has what the model does, how ns-pond runs it, its versions with held-out numbers, its limits, and its license and why it is private. The table and prose cards keep their version history as written. The cards are commits on `main`; the version tags didn't move.
 7. **Create the four collections.**
 8. **Make public** the models chosen in step 3.
 9. **Code PRs**, each one reviewed and merged by James:
