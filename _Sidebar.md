@@ -7,6 +7,7 @@
 ### Proposals
 
 - [Offloaded stages](Proposal-Offloaded-Stages)
+- [Hugging Face models](Proposal-Hugging-Face-Models)
 
 ### [Changes](Changes)
 
