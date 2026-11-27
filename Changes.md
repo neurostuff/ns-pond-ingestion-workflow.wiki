@@ -33,6 +33,7 @@ those rather than adding a second copy of them.
 | [#229 Base-study modality](PR-229-Base-Study-Modality) | added a `modality` stage: each Neurostore base study's modalities, from its records or else its methods text, for every paper Neurostore knows; 77% of the papers without one get one | — |
 | [#243 Carry claims across a new parse](PR-243-Carry-Claims) | uploaded a new parse as a revision of the one neurostore holds, so a 27B record's claims follow it: 60% of the papers re-parsed with v23 need no new 27B run | — |
 | [#258 Normalize stage v2](PR-258-Normalize-Stage-V2) | replaced #197's fit and contrast sets with task-design v4 per task and contrast identity assembled from the record: task right on 71 of 100 fresh tasks against 56, and every analysis keyed | — |
+| [#261 Condition-linker fixes and the one Modality writer](PR-261-Condition-Fixes-And-Modality) | took pondie#36's condition-linker fixes and spelled out each item's abbreviations before triage: MONDO precision 95/110 → 130/132 and recall 95/183 → 130/183 on 280 graded items; and left `Modality` to pondie, in study_schema's spelling | — |
 
 ## Adding one
 

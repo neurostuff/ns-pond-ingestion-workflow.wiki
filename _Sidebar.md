@@ -64,6 +64,8 @@
 
 **[#258 Normalize stage v2](PR-258-Normalize-Stage-V2)**
 
+**[#261 Condition fixes and Modality](PR-261-Condition-Fixes-And-Modality)**
+
 ---
 
 [Repo](https://github.com/neurostuff/ns-pond-ingestion-workflow)

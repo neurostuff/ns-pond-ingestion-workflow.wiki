@@ -233,7 +233,10 @@ for each task's design (factors, condition kinds and atoms, the inventory task, 
 and confidence), and assembles each analysis's contrast identity from the record's structure
 and that design. Contrast key v2 is (kind, measure, task or family, baseline type); the
 manipulated axes are in the sidecar but not the key. Answers are stored by model and prompt,
-so a rerun under new assembly code asks nothing again.
+so a rerun under new assembly code asks nothing again. Each group's medical conditions are
+linked by pondie to MONDO, with ONVOC derived from the MONDO node, after each item is spelled
+out with the paper's own abbreviations ([#261](PR-261-Condition-Fixes-And-Modality)). Each
+acquisition's `Modality` entry is pondie's, written by `apply_normalized`.
 
 Each stage requires the one before it, except that `triage` needs both the
 tables `extract` keeps and the abstract `metadata` fetched. `triage` decides
@@ -320,8 +323,10 @@ writes the matches for neurostore's `manage data-sources link-matches`.
 `modality` reads each paper's acquisition modalities for its neurostore base study
 ([#229](PR-229-Base-Study-Modality)). It reads every article neurostore knows: one sync
 wrote, or one held under a `neurostore` id, which includes papers with no coordinate tables.
-A paper's modalities are what its normalized records' acquisitions state, read onto the
-`acquisition_modality` vocabulary ([#228](PR-228-Acquisition-Modality)). Where the records
+A paper's modalities are what its normalized records' acquisitions state, as pondie's
+`Modality` normalizer reads them, in study_schema's spelling
+([#261](PR-261-Condition-Fixes-And-Modality); [#228](PR-228-Acquisition-Modality) wrote
+ns-pond's own `acquisition_modality` before). Where the records
 state none, they are read from the methods section of the extraction triage judges, or from
 the whole text when no heading names one; a review gets no text reading. It runs only when
 named. `ingest modality export` writes one row per base study, a record's reading over the
