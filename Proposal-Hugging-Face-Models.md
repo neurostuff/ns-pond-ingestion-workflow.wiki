@@ -2,6 +2,8 @@
 
 *Design, 2026-11-27. Nothing on the Hub has changed. PR [#263](https://github.com/neurostuff/ns-pond-ingestion-workflow/pull/263) adds `experiments/hf_models/check_pins.py`, which checks each offload spec's Hub pins. Until James approves the steps at the end, nothing here is done.*
 
+*2026-11-27, later: James created the `neurostuff` org, and the four `jdkent` repos and the `neuro-tables` dataset were transferred and renamed into it (steps 1 and 4 below). Commits, tags and visibility are unchanged. The old ids redirect, pinned downloads included, and `check_pins.py` passes all nine adapter pins through the redirect. The inventory below describes the state before the transfer.*
+
 ## The question
 
 James: "an ns-pond-ingestion-workflow where all the models being used are published on huggingface under the neurostuff organization in a well organized fashion."
@@ -55,6 +57,7 @@ Checked read-only with beast's `hf` login (user `jdkent`, OAuth token):
 - `jdkent` belongs to no org.
 - `neurosynth` is taken, by an org named "NeuroSynth Corp.".
 - Orgs are created on the website, not with a token.
+- An OAuth `hf` login made before an org existed cannot write to it: the first transfer was refused with 403 until James logged in again on beast.
 
 ## What the code shows
 
@@ -175,10 +178,10 @@ A transfer keeps every commit. After each one, run `check_pins.py`: every spec m
 
 ## In order: what needs James
 
-1. **Create the `neurostuff` org** on huggingface.co. James is the admin. Decide its plan, which sets the private storage limit.
+1. ~~**Create the `neurostuff` org**~~ Done 2026-11-27, with James as admin. Its plan, which sets the private storage limit, is still to decide.
 2. **Approve or change the repo names** above.
 3. **Decide public or private** for each model, the record and evidence adapters first (OpenAI's terms on Astra's records), then roles and task design.
-4. **Transfer and rename the four repos and the dataset.** Then run `check_pins.py`, and run `ingest offload push` once against an existing bundle to see the redirect works for a download.
+4. ~~**Transfer and rename the four repos and the dataset.**~~ Done 2026-11-27. `check_pins.py` passes. A pinned `snapshot_download` through each old adapter id, the call `ingest offload push` makes, also works. An actual offload push has not run since.
 5. **Upload task design v4 and roles v1** as new repos (private first), tags v4 and v1.
 6. **Write or refresh the six cards** to the template, and set `base_model_relation`.
 7. **Create the four collections.**
