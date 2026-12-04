@@ -67,6 +67,8 @@
 
 **[#261 Condition fixes and Modality](PR-261-Condition-Fixes-And-Modality)**
 
+**[#286 Record regrouping](PR-286-Record-Regrouping)**
+
 ---
 
 [Repo](https://github.com/neurostuff/ns-pond-ingestion-workflow)
