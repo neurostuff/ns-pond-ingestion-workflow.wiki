@@ -177,3 +177,36 @@ through the revision verdicts. Doing so would add roughly 40% more candidates.
 
 Outside those 14 tables, the record-regroup rows add a pattern the v24 build does not cover: row-label
 splits inside one column block.
+
+## Oversplits the record copies: one analysis per row (added after James's example)
+
+James's example is base study 5uYF4coootNM (`446ahxtcvhme`, PMC1679797), Appendix B. Every peak belongs to
+one contrast per sub-table, "(a) Generate Regular-Read Regular Present" and so on.
+- ACE extracted the seven appendix sub-tables with empty captions. The "(a) …" labels survive only in the
+  paper text.
+- With nothing naming the result, nu-v23 made each row of sub-tables 3 and 4 its own analysis, named by its
+  Structure cell: 13 and 11 one-peak sets.
+- The record kept every one as its own analysis, named after the region.
+
+This method finds only fixes the record makes, so it cannot see this class. `src/one_peak_tables.py` counts
+tables where every set holds one point and there are 3 or more sets (`out/one_peak_tables.jsonl`):
+
+| | tables | sets | papers | record merged |
+|---|---|---|---|---|
+| every set one point, 3+ sets | 2,159 of 95,445 | 17,800 | 1,756 | 108 |
+| … and the sets are named after brain regions | 415 | 4,343 | 337 | 28 |
+
+Captions of the 415 region-named tables:
+- 62 are empty;
+- 242 carry only the supplement placeholder "Supplementary file N (….pdf)";
+- 111 have a real caption.
+
+So nu-v23 splits per region mostly when nothing tells it the result's name, and the record does not undo
+it. Some of the 415 are genuinely one ROI per analysis, so a target needs judging, not a rule. A further 100
+one-peak tables are named "Cluster N".
+
+Fixes:
+1. Upstream: give these tables their real caption. Recover ACE's lost sub-table captions from the text,
+   and the supplement tables' "Table Sn …" titles from the supplement's page text.
+2. Training: a judged set of these tables, merged into one analysis per result where the paper says so, for
+   v24. The record-regroup rows cannot supply it.
