@@ -161,3 +161,19 @@ analyses into 4,075 over 13,057 points. That is 2.4% of v23's 32,971 rows. Held 
 
 Not done: no training, no Hub writes. Records that read an older parse (21,399 papers) were not mapped
 through the revision verdicts. Doing so would add roughly 40% more candidates.
+
+## Overlap with the v24 build (`/data2/james/coordinate-fixes-20261117/v24build/`)
+
+`src/vs_v24.py` compares the 799 rows with the v24 additions:
+- `column_groups_real` (1,049 rows): 14 of the same tables. The two sets disagree on 12 of the 14; the
+  tables are in `out/v24_conflicts.jsonl`.
+  - The two sets fix different axes. v24 decides whether side-by-side column blocks are separate analyses;
+    the record splits by a row label inside a block (Tone / Listen / Speak, Face / Lips / Fingers, task type).
+  - On most of the 14 the record's split looks like a further correct split. It looks doubtful on a few:
+    per-participant rows, and a "Task / Hand / Load" split.
+  - Settle the 14 by hand before combining the sets.
+- `synth_group_pairs` and `most_likely_judged`: no overlap.
+- `table-misreads-20261124/v24_to_fix.jsonl` (249): no overlap.
+
+Outside those 14 tables, the record-regroup rows add a pattern the v24 build does not cover: row-label
+splits inside one column block.
