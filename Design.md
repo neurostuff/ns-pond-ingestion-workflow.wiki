@@ -211,9 +211,9 @@ PMCID, a stored Elsevier XML's objects, a stored Springer JATS, a stored publish
 article and its supplements as one ([#221](PR-221-Supplements)). An article without any keeps
 its extraction fingerprint.
 
-A table keeps the caption and footnote its reader gives it. When that caption is empty, an ACE
-table takes the one in the page's markup around it, and a supplementary table takes the caption
-paragraph printed just before its rows in the file's text ([#287](PR-287-Table-Captions)).
+A table keeps the caption and footnote its reader gives it. An ACE table missing either takes the
+one in the page's markup around it; a supplementary table whose caption is empty or a label alone
+takes the caption paragraph printed just before its rows in the file's text ([#287](PR-287-Table-Captions)).
 
 `record` and `evidence` run away from ns-pond and are imported
 ([#191](PR-191-Runs-And-Coverage)). Each holds one artifact per extractor family, and
