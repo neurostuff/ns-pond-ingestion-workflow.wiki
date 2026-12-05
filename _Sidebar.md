@@ -69,6 +69,8 @@
 
 **[#286 Record regrouping](PR-286-Record-Regrouping)**
 
+**[#287 Table captions](PR-287-Table-Captions)**
+
 ---
 
 [Repo](https://github.com/neurostuff/ns-pond-ingestion-workflow)
