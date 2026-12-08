@@ -100,3 +100,39 @@ Joining them belongs to the MinerU reader, and the PDFs have to be read again.
 No extractor or append version was bumped: that would make every ACE and supplemented article stale through the
 LLM, as #254 avoided. The papers that change are listed for a targeted `--refresh`:
 `out/refresh-ace.txt` (4,598) and `out/refresh-supplements.txt` (2,539).
+
+## One label pattern, and Word captions by position (2026-12-07)
+
+The trigger was `dtmaqepuixep` (base study eyGKqeFhd3nY), whose Word supplement labels its tables "Table ST1" …
+"Table ST6". Every label pattern read "Table S" and then a digit, so all six came out uncaptioned, and
+Neurostore named each "Supplementary file 1, table #N". Each caption rule held its own copy of the "Table N"
+pattern, and every copy missed it.
+
+- **`table_captions.LABEL`** is now the one pattern. It reads:
+  - "Table 3", "S3", "S.3";
+  - "ST3"/"SM1", where a second letter counts only as a capital before digits, so "Table states" is none;
+  - Roman numerals, in lower case only up to four letters ("iii"), so "Table civil" is none;
+  - a letter suffix;
+  - the Supplementary, Supplemental, Suppl., Supporting, Additional, Online and SI prefixes;
+  - "eTable 1", and PLOS's "S1 Table".
+
+  `LABEL_LINE`, `CAPTION_START` and `LABEL_ONLY` derive from it. It is used by the Word reader, the text
+  pass, `table_label` (which keeps a label as printed), set_roles' citing sentences, ACE's bare "Table N."
+  line, and the PDF table ids (unchanged ids: a prefixed label still names no file).
+- **Word captions** take the labelled paragraph since the table before, as they did. When there is none,
+  they take the paragraph directly before the table (no picture between) when it can be a title: short, naming
+  no table unless it opens as a caption, and not a note, legend, fragment, heading, sentence, ":" introduction
+  or abbreviation list.
+- **`READ_VERSION` 3.** The digest is stored when the supplements stage runs, so only files read again
+  re-join their extraction.
+
+Measured on a `mode=ro` copy of 2026-12-07 (`src/count_forms.py`, `src/word_replay.py`, `out/1207/`):
+- **Text pass, newly recovered:** 4,470 PLOS "S1 Table" captions (314 in tables triage passed), 249
+  two-letter "Table ST/SM/…" (17), and 679 "Table S.N", "SI Table" and "Supporting Table" (88). Nothing
+  it recovered before is lost.
+- **`table_label`:** 1,826 tables become "eTable N", 1,774 "S1 Table", 173 two-letter labels, 740 from a
+  Roman number, and 219 "Table SN" from "Table S.N" and prefixed labels. 113 go from "Table SN" to file and
+  position, because another file of the paper now counts as numbering its tables.
+- **Word replay** (Docling on 200 cached `.docx` files, 673 tables): `main` captions 427 tables, the branch
+  576. Of the +149, 51 come from new label forms and 98 from the position rule. No caption `main` gives
+  changes.
