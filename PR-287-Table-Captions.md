@@ -131,8 +131,14 @@ Measured on a `mode=ro` copy of 2026-12-07 (`src/count_forms.py`, `src/word_repl
   two-letter "Table ST/SM/…" (17), and 679 "Table S.N", "SI Table" and "Supporting Table" (88). Nothing
   it recovered before is lost.
 - **`table_label`:** 1,826 tables become "eTable N", 1,774 "S1 Table", 173 two-letter labels, 740 from a
-  Roman number, and 219 "Table SN" from "Table S.N" and prefixed labels. 113 go from "Table SN" to file and
-  position, because another file of the paper now counts as numbering its tables.
+  Roman number, and 219 "Table SN" from "Table S.N" and prefixed labels. A caption that calls itself
+  "Supplementary/Supplemental/Supporting/SI Table N" keeps "Table SN" even when other files number
+  their tables: 8,239 tables (1,281 passed) gain a label `main` left as file and position. They are mostly
+  one file per table; repeated labels are the same table stored twice, or "(continued)" pieces (production
+  catalog, `mode=ro`, 2026-12-08, `src/label_lead.py`). 112 plain "Table N" tables go from "Table SN" to
+  file and position, because another file numbers the paper's tables as "eTable N" or "S1 Table". These
+  are a protocol's, a CONSORT checklist's or a manuscript copy's own tables, and on `main` they named the
+  real "S1 Table" twice.
 - **Word replay** (Docling on 200 cached `.docx` files, 673 tables): `main` captions 427 tables, the branch
   576. Of the +149, 51 come from new label forms and 98 from the position rule. No caption `main` gives
   changes.
