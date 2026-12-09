@@ -36,6 +36,7 @@ those rather than adding a second copy of them.
 | [#261 Condition-linker fixes and the one Modality writer](PR-261-Condition-Fixes-And-Modality) | took pondie#36's condition-linker fixes and spelled out each item's abbreviations before triage: MONDO precision 95/110 → 130/132 and recall 95/183 → 130/183 on 280 graded items; and left `Modality` to pondie, in study_schema's spelling | — |
 | [#286 Record regrouping](PR-286-Record-Regrouping) | measured how the 27B record regroups nu-v23's table sets and built corrective rows from the fixes worth trusting: row-run splits right where shared sets are a coin flip; 799 candidate rows, 26 of 28 judged better than nu-v23's answer | — |
 | [#287 Table captions](PR-287-Table-Captions) | gave ACE and supplementary tables the caption printed around them when the reader dropped it: 5,783 of 6,054 captionless ACE tables and 4,799 supplement tables; one-peak splits 180 → 71 on the #286 tables re-asked | — |
+| [#299 Table citations](PR-299-Table-Citations) | added a `table_citations` stage: the sentences citing each table, from the markup's links and the table's label, with no other fingerprint moved; a citing sentence for 205 of 206 Elsevier and 40 of 40 PMC coordinate tables, against 197 and 37 by the label-only baseline | — |
 
 ## Adding one
 

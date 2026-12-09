@@ -71,6 +71,8 @@
 
 **[#287 Table captions](PR-287-Table-Captions)**
 
+**[#299 Table citations](PR-299-Table-Citations)**
+
 ---
 
 [Repo](https://github.com/neurostuff/ns-pond-ingestion-workflow)

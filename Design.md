@@ -202,7 +202,7 @@ becoming unreachable.
 ### The stages, in order
 
 ```
-download → supplements → extract → [reflist] → references → links → linkprobe → [passages] → metadata → notices → triage → analyses → [prose] → [resolve] → roles → space → sync → [record] → [evidence] → [normalize] → upload → datasources → [modality]
+download → supplements → extract → [reflist] → references → links → linkprobe → table_citations → [passages] → metadata → notices → triage → analyses → [prose] → [resolve] → roles → space → sync → [record] → [evidence] → [normalize] → upload → datasources → [modality]
 ```
 
 `supplements` fetches and reads each article's supplementary files (PMC's Cloud Service by
@@ -286,6 +286,13 @@ sentence in that extraction's text:
   list.
 
 `reflist` fetches that list by DOI, and OpenAlex names its bare-DOI entries.
+
+`table_citations` keeps, for each table of the extraction triage judges, the sentences of its
+text that cite it, with offsets ([#299](PR-299-Table-Citations)). A citation is found from the
+markup's links to the table (JATS `xref`, Elsevier `ce:cross-ref`, publisher HTML anchors),
+placed as `references` places its citations, and from the table's label in the main text. It
+runs by default with no network, and no stage reads it yet: its fingerprint chains on the
+extraction's, so it moves no other stage's.
 
 `links` and `linkprobe` find each paper's links and whether the data they name holds
 NIfTI files ([#167](PR-167-Neurostore-Handoff-And-Links)). `links` uses no network: it
