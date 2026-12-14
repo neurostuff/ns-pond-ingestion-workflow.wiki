@@ -73,6 +73,8 @@
 
 **[#299 Table citations](PR-299-Table-Citations)**
 
+**[#305 Audit table reader](PR-305-Audit-Table-Reader)**
+
 ---
 
 [Repo](https://github.com/neurostuff/ns-pond-ingestion-workflow)

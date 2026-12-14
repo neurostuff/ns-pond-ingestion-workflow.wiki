@@ -37,6 +37,7 @@ those rather than adding a second copy of them.
 | [#286 Record regrouping](PR-286-Record-Regrouping) | measured how the 27B record regroups nu-v23's table sets and built corrective rows from the fixes worth trusting: row-run splits right where shared sets are a coin flip; 799 candidate rows, 26 of 28 judged better than nu-v23's answer | — |
 | [#287 Table captions](PR-287-Table-Captions) | gave ACE and supplementary tables the caption printed around them when the reader dropped it: 5,783 of 6,054 captionless ACE tables and 4,799 supplement tables; one-peak splits 180 → 71 on the #286 tables re-asked | — |
 | [#299 Table citations](PR-299-Table-Citations) | added a `table_citations` stage: the sentences citing each table, from the markup's links and the table's label, with no other fingerprint moved; a citing sentence for 205 of 206 Elsevier and 40 of 40 PMC coordinate tables, against 197 and 37 by the label-only baseline | — |
+| [#305 One table reader for the audit](PR-305-Audit-Table-Reader) | made the table audit read tables through nspond_tables instead of its own parser, and audit every table nu could not read: about 10 coordinate tables (~770 locations) its parser saw no x/y/z columns in are now chosen; 6,605 tables newly chosen over 93,803 audited articles | — |
 
 ## Adding one
 
